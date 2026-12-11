@@ -109,7 +109,7 @@ body.awakened-soul #rain-canvas{opacity:1;}
 @media (hover:hover) and (pointer:fine){
   body.petal-on,body.petal-on *{cursor:none !important;}
   #petal-cursor{
-    position:fixed;left:0;top:0;width:26px;height:24px;z-index:90;
+    position:fixed;left:0;top:0;width:17px;height:16px;z-index:90;
     background:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTMrbQdNXoLVs6x736jck87onYg') center/contain no-repeat;
     pointer-events:none;opacity:0;will-change:transform;
     transition:opacity .5s ease;
@@ -117,7 +117,7 @@ body.awakened-soul #rain-canvas{opacity:1;}
   }
   body.petal-on #petal-cursor{opacity:.95;}
   .petal-fall{
-    position:fixed;width:16px;height:15px;pointer-events:none;z-index:89;
+    position:fixed;width:11px;height:10px;pointer-events:none;z-index:89;
     background:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTMrbQdNXoLVs6x736jck87onYg') center/contain no-repeat;
     animation:petalDrop 1.5s cubic-bezier(.3,.1,.5,1) forwards;
     will-change:transform,opacity;
@@ -1789,7 +1789,7 @@ leaving me only a faint, fading echo.</p>
     var x=mx,y=my,rot=0,sc=1,tsc=1,lastMove=0,alive=false;
 
     function place(){
-      el.style.transform='translate3d('+(x-13).toFixed(2)+'px,'+(y-12).toFixed(2)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+      el.style.transform='translate3d('+(x-8.5).toFixed(2)+'px,'+(y-7.5).toFixed(2)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
     }
 
     window.addEventListener('pointermove',function(e){
@@ -1816,8 +1816,8 @@ leaving me only a faint, fading echo.</p>
       for(var i=0;i<3;i++){
         var d=document.createElement('div');
         d.className='petal-fall';
-        d.style.left=(px-8+(Math.random()*44-22))+'px';
-        d.style.top=(py-7+(Math.random()*20-10))+'px';
+        d.style.left=(px-5+(Math.random()*36-18))+'px';
+        d.style.top=(py-5+(Math.random()*16-8))+'px';
         d.style.setProperty('--px',(Math.random()*50-25).toFixed(0)+'px');
         d.style.setProperty('--pr',(Math.random()<.5?-1:1)*(80+Math.random()*140)+'deg');
         d.style.animationDelay=(i*90)+'ms';
@@ -1833,8 +1833,8 @@ leaving me only a faint, fading echo.</p>
       rot+=(rotTarget-rot)*0.16;
       sc+=(tsc-sc)*0.14;
       tick+=1;
-      var bob=Math.sin(tick*0.055)*3.2;
-      el.style.transform='translate3d('+(x-13).toFixed(2)+'px,'+(y-12+bob).toFixed(2)+'px,0) rotate('+(rot+bob*0.8).toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+      var bob=Math.sin(tick*0.055)*2.6;
+      el.style.transform='translate3d('+(x-8.5).toFixed(2)+'px,'+(y-7.5+bob).toFixed(2)+'px,0) rotate('+(rot+bob*0.8).toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
       requestAnimationFrame(loop);
     }
     loop();
