@@ -255,6 +255,27 @@ body.awakened-soul .bottom-links{opacity:.8;}
   50%{transform:translateY(-2px);}
 }
 
+/* bottom-left sound control */
+.sound-btn{
+  position:absolute;left:100px;bottom:38px;display:flex;align-items:center;gap:9px;
+  background:none;border:0;padding:0 0 7px;color:var(--primary);
+  font-family:var(--serif);font-weight:400;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;
+  opacity:0;transition:opacity 1s ease 1.7s,color .4s ease;text-shadow:0 1px 8px rgba(244,243,239,.85);
+}
+body.awakened-soul .sound-btn{opacity:.75;}
+.sound-btn:hover{color:var(--highlight);}
+.sound-btn .note{font-size:15px;line-height:1;display:inline-block;font-family:var(--serif);}
+.sound-btn .note{animation:soundFloat 6.5s ease-in-out infinite;}
+.sound-btn.playing .note{animation:soundTurn 7s linear infinite;}
+@keyframes soundFloat{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-2px) rotate(4deg);}}
+@keyframes soundTurn{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.sound-btn .sound-label{position:relative;}
+.sound-btn .sound-en-on{display:none;}
+.sound-btn.playing .sound-en-on{display:inline;}
+.sound-btn.playing .sound-en-off{display:none;}
+.sound-track{position:absolute;left:0;bottom:0;width:100%;height:1px;background:rgba(43,41,38,.16);overflow:hidden;}
+.sound-track i{display:block;height:100%;width:0;background:var(--highlight);opacity:.5;transition:width .4s linear;}
+
 /* ============ AWAKEN GATE ============ */
 #awaken-gate{
   position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
@@ -555,6 +576,7 @@ body.awakened-soul .bottom-links{opacity:.8;}
   .nav-item:nth-child(3){margin-left:2vw;}
   .side-quote{display:none;}
   .bottom-links{right:24px;bottom:26px;gap:18px;font-size:11px;}
+  .sound-btn{left:24px;bottom:62px;font-size:10.5px;gap:6px;}
   #bg-wrap{height:52%;right:2%;bottom:4%;}
   #hero-flower{display:none;}
   .level-inner{padding:50px 24px 90px;}
@@ -645,6 +667,13 @@ body.awakened-soul .bottom-links{opacity:.8;}
     </nav>
 
     <p id="quote" class="side-quote">"Moments of ordinary life, painted and written slowly."</p>
+
+    <button id="sound-btn" class="sound-btn" aria-label="开启背景音乐" aria-pressed="false">
+      <span class="note">♪</span>
+      <span class="sound-label"><span class="sound-en-off">Sound</span><span class="sound-en-on">Sounding</span></span>
+      <span class="sound-track"><i></i></span>
+    </button>
+    <audio id="bgm" loop preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R9TqbEkmUoCQ2HxP9pYc5A1jnnb"></audio>
 
     <nav class="bottom-links" id="footer-links">
       <a href="#" class="contact-open">小红书</a>
@@ -1839,6 +1868,50 @@ leaving me only a faint, fading echo.</p>
     }
     loop();
     place();
+  })();
+
+  /* ---- background music ---- */
+  (function(){
+    var a=document.getElementById('bgm'), b=document.getElementById('sound-btn');
+    if(!a||!b) return;
+    var bar=b.querySelector('.sound-track i');
+    var raf=null, want=0.34;
+    function fadeTo(target,ms,done){
+      if(raf) cancelAnimationFrame(raf);
+      var from=a.volume, t0=performance.now();
+      function step(t){
+        var k=Math.min(1,(t-t0)/ms), v=from+(target-from)*k;
+        a.volume=Math.max(0,Math.min(1,v));
+        if(k<1) raf=requestAnimationFrame(step); else if(done) done();
+      }
+      raf=requestAnimationFrame(step);
+    }
+    function on(){
+      b.classList.add('playing'); b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','关闭背景音乐');
+      a.volume=0;
+      var pr=a.play();
+      if(pr&&pr.catch) pr.catch(function(){ b.classList.remove('playing'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','开启背景音乐'); });
+      fadeTo(want,1800);
+      try{ localStorage.setItem('dm-sound','on'); }catch(e){}
+    }
+    function off(){
+      fadeTo(0,900,function(){ a.pause(); });
+      b.classList.remove('playing'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','开启背景音乐');
+      try{ localStorage.setItem('dm-sound','off'); }catch(e){}
+    }
+    b.addEventListener('click',function(){ a.paused? on() : off(); });
+    a.addEventListener('timeupdate',function(){
+      if(a.duration) bar.style.width=(a.currentTime/a.duration*100).toFixed(2)+'%';
+    });
+    a.addEventListener('loadedmetadata',function(){ a.volume=want; });
+    a.addEventListener('pause',function(){ b.classList.remove('playing'); });
+
+    /* 上次来访点过声音，则在第一次点击页面时恢复 */
+    var prev=null; try{ prev=localStorage.getItem('dm-sound'); }catch(e){}
+    if(prev==='on'){
+      var resume=function(){ window.removeEventListener('pointerdown',resume); if(a.paused) on(); };
+      window.addEventListener('pointerdown',resume);
+    }
   })();
 
   /* ---- global Escape ---- */
