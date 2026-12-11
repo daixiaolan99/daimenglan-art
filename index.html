@@ -616,45 +616,76 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .exh-meta{font-family:var(--serif);font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;}
 .exh-body{font-family:var(--serif-zh);font-weight:300;font-size:15px;line-height:2.1;letter-spacing:.04em;max-width:680px;margin-bottom:36px;}
 
-/* poem index — mirror hero nav */
-.poem-index-list{display:flex;flex-direction:column;gap:26px;max-width:62%;}
-#poem-index{position:relative;}
-.poem-illus{
-  position:absolute;right:0;top:-146px;width:min(36vw,400px);aspect-ratio:776/1100;
-  animation:poemFloat 8s ease-in-out infinite alternate;pointer-events:none;
-  border-radius:6px;box-shadow:0 18px 40px rgba(20,19,16,.12);
+/* poem index — left list, right "now showing" art screen */
+#poem-index{
+  position:relative;display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-rows:auto auto;
+  gap:14px clamp(24px,4vw,60px);align-items:center;
 }
-.poem-illus .illus-sway{position:relative;width:100%;height:100%;overflow:hidden;border-radius:6px;animation:poemSway 9s ease-in-out infinite alternate;}
-.poem-illus .illus-base{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(1.02) contrast(.98) saturate(.92);animation:poemBreathe 6.5s ease-in-out infinite alternate;}
-.poem-illus .illus-part{position:absolute;display:block;object-fit:fill;}
-.illus-part.rhino{left:9.95%;top:58.81%;width:44.78%;height:23.99%;animation:rhinoMove 4.6s ease-in-out infinite alternate;}
-.illus-part.lily{left:0;top:68.75%;width:19.49%;height:31.25%;transform-origin:bottom center;object-fit:contain;animation:lilySway 6s ease-in-out infinite alternate;}
-.illus-part.lily-copy{transform-origin:bottom center;object-fit:contain;}
-.lily-copy.c1{left:15%;top:73%;width:16%;height:27%;animation:lilySway2 5.4s ease-in-out infinite alternate;}
-.lily-copy.c2{left:31%;top:78%;width:13%;height:22%;animation:lilySway3 6.6s ease-in-out infinite alternate;}
-.illus-part.leaves{left:0;top:48.86%;width:45.19%;height:15.21%;transform-origin:top center;animation:leavesSway 5.4s ease-in-out infinite alternate;}
-@keyframes poemFloat{from{transform:translate3d(0,0,0);}to{transform:translate3d(-1%,-2.6%,0);}}
-@keyframes poemSway{from{transform:rotate(1.2deg);}to{transform:rotate(-1.2deg);}}
-@keyframes poemBreathe{from{transform:scale(1);}to{transform:scale(1.045);}}
-@keyframes rhinoMove{
-  0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1);}
-  50%{transform:translate3d(0,-3px,0) rotate(1.3deg) scale(1.03);}
+.poem-index-list{display:flex;flex-direction:column;gap:clamp(14px,2.1vh,26px);max-width:none;grid-column:1;grid-row:1;}
+#poem-index .poem-row:nth-child(2){margin-left:3vw;}
+#poem-index .poem-row:nth-child(3){margin-left:1.3vw;}
+#poem-index .poem-row:nth-child(4){margin-left:3vw;}
+#poem-index .poem-row:nth-child(5){margin-left:1.3vw;}
+#poem-index .poem-row:nth-child(6){margin-left:3vw;}
+#poem-index .poem-note{grid-column:1;grid-row:2;align-self:start;margin-top:2px;}
+
+.poem-illus{position:relative;grid-column:2;grid-row:1/3;display:flex;align-items:center;justify-content:center;min-width:0;pointer-events:none;}
+.poem-illus .poem-disc{
+  position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;border-radius:50%;
+  transform:translate(-26%,-50%);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.09) 1px 4px),
+    radial-gradient(circle at 50% 50%,#41424a 0 14%,#23242a 15% 60%,#15161a 100%);
+  box-shadow:0 24px 58px rgba(20,19,16,.26);
+  animation:discSpin 30s linear infinite;
 }
-@keyframes lilySway{
-  0%,100%{transform:rotate(-3.5deg);}
-  50%{transform:rotate(3.5deg);}
+.poem-illus .poem-disc::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.085) 26deg,rgba(255,255,255,0) 68deg,rgba(255,255,255,0) 190deg,rgba(255,255,255,.05) 220deg,rgba(255,255,255,0) 262deg);
 }
-@keyframes lilySway2{
-  0%,100%{transform:rotate(3deg);}
-  50%{transform:rotate(-3deg);}
+.poem-illus .poem-disc::after{
+  content:'';position:absolute;inset:37%;border-radius:50%;
+  background:radial-gradient(circle at 50% 44%,#eee7d6 0 40%,#d2c9b4 100%);opacity:.9;
 }
-@keyframes lilySway3{
-  0%,100%{transform:rotate(-2.4deg);}
-  50%{transform:rotate(2.4deg);}
+.screen{
+  position:relative;z-index:2;height:min(54vh,512px);width:auto;max-width:100%;aspect-ratio:947/849;
+  padding:9px;border-radius:3px;background:#f7f4ec;
+  box-shadow:0 26px 60px rgba(20,19,16,.26);
+  animation:kenDrift 40s ease-in-out infinite alternate;
 }
-@keyframes leavesSway{
-  0%,100%{transform:translate3d(0,0,0) rotate(-2.4deg);}
-  50%{transform:translate3d(2px,1px,0) rotate(2.4deg);}
+.screen-stage{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#b6b1a0;}
+.screen-stage .art-base{display:block;width:100%;height:100%;object-fit:cover;}
+.screen-stage .art-part{position:absolute;display:block;object-fit:fill;will-change:transform;}
+.art-leaves{left:0;top:0;width:89.23%;height:41.46%;transform-origin:27% 104%;animation:artLeaves 13s ease-in-out infinite alternate;}
+.art-boat{left:10.03%;top:57.95%;width:73.39%;height:22.85%;transform-origin:50% 92%;animation:artBoat 7.6s ease-in-out infinite alternate;}
+.screen-stage .art-rain{position:absolute;inset:0;display:block;width:100%;height:100%;}
+.screen-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(122% 104% at 50% 44%,rgba(20,19,16,0) 50%,rgba(20,19,16,.20) 100%);}
+.screen-sheen{
+  position:absolute;left:-40%;top:-40%;width:180%;height:180%;pointer-events:none;opacity:.55;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.15) 24deg,rgba(255,255,255,0) 66deg);
+  mix-blend-mode:screen;animation:sheenSpin 34s linear infinite;
+}
+.screen-line{position:absolute;left:0;right:0;bottom:-17px;height:1px;background:rgba(20,19,16,.10);overflow:hidden;}
+.screen-line i{display:block;height:100%;background:var(--highlight);transform-origin:0 50%;animation:playLine 40s linear infinite;}
+.screen-cap{
+  position:absolute;left:0;right:0;bottom:-37px;display:flex;justify-content:space-between;
+  font-family:var(--serif);font-weight:300;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;
+}
+.screen-cap .on{color:var(--highlight);}
+@keyframes discSpin{from{transform:translate(-26%,-50%) rotate(0deg);}to{transform:translate(-26%,-50%) rotate(360deg);}}
+@keyframes kenDrift{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(-7px,-9px,0) scale(1.035);}}
+@keyframes sheenSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes playLine{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes artLeaves{
+  0%{transform:translate3d(-1px,0,0) rotate(-.7deg);}
+  100%{transform:translate3d(2px,1px,0) rotate(.9deg);}
+}
+@keyframes artBoat{
+  0%{transform:translate3d(0,0,0) rotate(-.42deg);}
+  100%{transform:translate3d(0,-3px,0) rotate(.42deg);}
 }
 .poem-row{cursor:pointer;opacity:0;will-change:transform,opacity,filter;}
 .poem-row.in-view{animation:windIn 1s cubic-bezier(.22,.61,.36,1) both;}
@@ -855,6 +886,12 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
   .wall-grid .work-cap{flex-wrap:wrap;row-gap:3px;}
   .wall-grid .work-meta{white-space:normal;}
   .exh-grid{grid-template-columns:1fr;gap:32px;}
+}
+
+@media (max-width:1180px) and (min-width:769px){
+  #poem-index{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .screen{height:min(46vh,430px);}
+  .screen-cap{font-size:8.5px;letter-spacing:.2em;}
 }
 </style>
 </head>
@@ -1345,13 +1382,18 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
     <div id="poem-index">
       <div class="poem-index-list" id="poem-index-list"></div>
       <aside class="poem-illus" aria-hidden="true">
-        <div class="illus-sway">
-          <img class="illus-base" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MQbRb6vHDoRE8vxfHC2caNpVnKe" alt="">
-          <img class="illus-part leaves" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Oau4b9THRorpT4xZ3mXcpXzjnrU" alt="">
-          <img class="illus-part lily" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D6zLbqX28oKlysx0GQ8cFWi1npf" alt="">
-          <img class="illus-part lily-copy c1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D6zLbqX28oKlysx0GQ8cFWi1npf" alt="">
-          <img class="illus-part lily-copy c2" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D6zLbqX28oKlysx0GQ8cFWi1npf" alt="">
-          <img class="illus-part rhino" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1aabbmxaoBnFAxoTpxcJWKhnSd" alt="">
+        <div class="poem-disc"></div>
+        <div class="screen">
+          <div class="screen-stage">
+            <img class="art-base" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VfD4b08OeoeVeAxWDqPckxYanhc" alt="">
+            <img class="art-part art-leaves" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WC6zbRh30odEhkxjJszcP3Qln5d" alt="">
+            <img class="art-part art-boat" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G8vlbXvQpopc5ExWUvac6bSCnof" alt="">
+            <canvas class="art-rain"></canvas>
+            <div class="screen-veil"></div>
+            <div class="screen-sheen"></div>
+          </div>
+          <div class="screen-line"><i></i></div>
+          <div class="screen-cap"><span>Now showing</span><span class="on">III · 诗歌</span></div>
         </div>
       </aside>
       <div class="poem-note" id="poem-index-note">More poems to follow.</div>
@@ -1828,7 +1870,7 @@ leaving me only a faint, fading echo.</p>
   }
   function showPoemIndex(){
     poemDetail.style.display='none';
-    poemIndex.style.display='block';
+    poemIndex.style.display='grid';
     requestAnimationFrame(function(){
       poemIndexList.querySelectorAll('.poem-row').forEach(function(r,i){
         r.classList.remove('leaving','in-view');
@@ -2238,6 +2280,67 @@ leaving me only a faint, fading echo.</p>
     }
     window.addEventListener('resize',resize);
     resize();
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---- rain inside the poetry screen ---- */
+  (function(){
+    var cv=document.querySelector('.art-rain');
+    if(!cv) return;
+    var ctx=cv.getContext('2d');
+    var W=0,H=0,drops=[],dpr=Math.min(window.devicePixelRatio||1,2);
+    function loose(){
+      var len=13+Math.random()*27;
+      return {
+        x:Math.random()*W,
+        y:Math.random()*H,
+        len:len,
+        sp:1.05+Math.random()*2.2,
+        w:Math.random()<0.28?1.5:0.95,
+        a:0.22+Math.random()*0.34,
+        sl:0.04+Math.random()*0.07
+      };
+    }
+    function build(){
+      var n=Math.max(16,Math.round(W/12));
+      drops=[];
+      for(var i=0;i<n;i++) drops.push(loose());
+    }
+    function fit(){
+      var w=cv.clientWidth,h=cv.clientHeight;
+      if(!w||!h||(w===W&&h===H)) return false;
+      W=w;H=h;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      build();
+      return true;
+    }
+    function frame(){
+      if(fit()||!drops.length) build();
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<drops.length;i++){
+        var d=drops[i];
+        ctx.beginPath();
+        ctx.strokeStyle='rgba(250,248,240,'+d.a+')';
+        ctx.lineWidth=d.w;
+        ctx.moveTo(d.x,d.y);
+        ctx.lineTo(d.x-d.len*d.sl,d.y+d.len);
+        ctx.stroke();
+        if(d.y+d.len>H*0.76 && d.y+d.len<H*0.95 && Math.random()<0.04){
+          ctx.beginPath();
+          ctx.strokeStyle='rgba(250,248,240,'+(d.a*0.45)+')';
+          ctx.lineWidth=0.7;
+          ctx.ellipse(d.x-d.len*d.sl,d.y+d.len+3,3.5,1.4,0,0,Math.PI*2);
+          ctx.stroke();
+        }
+        d.y+=d.sp; d.x-=d.sp*d.sl;
+        if(d.y-d.len>H){
+          d.y=-d.len-Math.random()*50;
+          d.x=Math.random()*W;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
     requestAnimationFrame(frame);
   })();
 
