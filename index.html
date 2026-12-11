@@ -430,12 +430,13 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .wall-grid .work-meta{font-size:10px;letter-spacing:.16em;white-space:nowrap;color:var(--muted);}
 .strip-hint{
   font-family:var(--serif);font-style:italic;font-size:13.5px;letter-spacing:.03em;
-  color:var(--highlight);margin-top:16px;opacity:0;transition:opacity 1.2s ease .5s;
+  color:var(--highlight);margin-top:16px;opacity:0;transition:opacity .8s ease .2s;
 }
 .strip-hint .arw{margin-right:9px;font-style:normal;}
 .level.active .strip-hint{opacity:.9;}
-#level-watercolor .level-inner{padding-bottom:38px;}
-#level-watercolor .level-head{margin-bottom:22px;}
+.level-wander .level-inner{padding-bottom:38px;}
+.level-wander .level-head{margin-bottom:22px;}
+.level-wander .strip-hint{margin-top:14px;}
 .strip-foot{
   display:flex;align-items:center;gap:22px;
   padding:20px 0 0;
@@ -506,30 +507,111 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .journal-note-body{font-family:var(--serif-zh);font-weight:300;font-size:15px;line-height:2.1;color:var(--primary);letter-spacing:.04em;margin-bottom:18px;white-space:pre-line;}
 .journal-note-body .wind-line{display:block;animation:windSway 4.6s ease-in-out infinite alternate;}
 
-/* curator layout — text left, image + exhibition list right */
-.curator-layout{display:flex;gap:56px;align-items:flex-start;max-width:1180px;}
-.curator-text{flex:1;min-width:0;max-width:620px;}
-.curator-text .journal-note{margin-bottom:0;}
-.curator-side{flex:0 0 40%;}
-.curator-side-img{width:100%;border-radius:6px;box-shadow:0 16px 36px rgba(20,19,16,.12);}
-.exh-list{margin-top:26px;display:flex;flex-direction:column;gap:18px;}
-.exh-item{display:flex;gap:16px;align-items:baseline;}
-.exh-no{font-family:var(--serif);font-weight:300;font-size:12px;letter-spacing:.2em;color:var(--highlight);min-width:24px;}
-.exh-name{font-family:var(--serif-zh);font-weight:300;font-size:15px;line-height:1.7;color:var(--primary);}
-.exh-name small{display:block;font-family:var(--serif);font-style:italic;font-weight:300;font-size:12px;color:var(--muted);margin-top:2px;}
-.exh-item{display:flex;gap:16px;align-items:baseline;width:100%;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--primary);}
-.exh-item:hover .exh-name{color:var(--highlight);}
+/* curator notes — chaptered spread: paper column left, picture wall right */
+#level-curator{background:transparent;}
+.ch-split{display:flex;width:100%;height:100vh;overflow:hidden;}
+.ch-pane{
+  position:relative;flex:0 0 46%;min-width:0;
+  display:flex;flex-direction:column;
+  padding:46px clamp(26px,3.2vw,58px) 40px clamp(34px,5.4vw,112px);
+  overflow-y:auto;overflow-x:hidden;
+  background:linear-gradient(90deg,rgba(244,243,239,.94) 0%,rgba(244,243,239,.9) 72%,rgba(244,243,239,0) 100%);
+}
+.ch-pane .level-back{margin-bottom:0;}
+.ch-main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding-top:clamp(24px,5vh,64px);}
+.ch-title{
+  font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.1vw,44px);
+  line-height:1.14;letter-spacing:-.01em;margin-bottom:16px;
+}
+.ch-title em{font-style:italic;color:var(--highlight);}
+.ch-sub{
+  font-family:var(--serif-zh);font-weight:300;font-size:14px;letter-spacing:.06em;
+  color:var(--muted);margin-bottom:clamp(18px,3vh,34px);
+}
+.ch-copy{max-width:520px;}
+.ch-copy p{
+  font-family:var(--serif-zh);font-weight:300;font-size:13.5px;line-height:2.18;
+  letter-spacing:.03em;color:rgba(20,19,16,.8);margin-bottom:18px;
+}
+.ch-close{
+  font-family:var(--serif);font-style:italic;font-weight:300;font-size:14.5px;
+  line-height:1.85;color:rgba(20,19,16,.62);max-width:430px;margin-top:24px;
+}
+.ch-sig{
+  margin-top:auto;padding-top:26px;
+  font-family:var(--serif);font-weight:300;font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(20,19,16,.4);
+}
+.ch-backlink{
+  display:inline-block;margin:22px 0 26px;font-family:var(--serif);font-weight:300;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;
+}
+.ch-backlink:hover{color:var(--primary);}
+.ch-detail #curator-detail-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;}
+.ch-detail #curator-detail-body .exh-title{font-size:clamp(19px,2vw,25px);line-height:1.35;}
+.ch-detail #curator-detail-body .exh-meta{text-transform:none;margin-bottom:24px;}
+.ch-detail .exh-meta .en{display:block;font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.02em;color:rgba(20,19,16,.66);line-height:1.6;}
+.ch-detail .exh-meta .mt{display:block;margin-top:7px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+.ch-detail #curator-detail-body .exh-body{font-size:13.5px;line-height:2.05;max-width:520px;}
+.ch-view{
+  position:relative;flex:1 1 auto;min-width:0;
+  display:flex;flex-direction:column;
+  padding:30px clamp(22px,3vw,54px) 26px;
+  background:linear-gradient(168deg,#f5f2e9 0%,#eae4d4 26%,#cdc5ae 58%,#9e9884 100%);
+}
+.ch-chapter{
+  position:absolute;top:26px;right:clamp(22px,3vw,54px);
+  font-family:var(--serif);font-weight:300;font-size:10px;letter-spacing:.34em;
+  text-transform:uppercase;color:rgba(20,19,16,.42);
+}
+.ch-photo{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:34px 0 18px;}
+.ch-frame{
+  position:relative;margin:0;background:#fff;padding:9px;max-width:100%;
+  box-shadow:0 26px 60px rgba(20,19,16,.24);
+  transform:rotate(-.4deg);transition:transform .9s cubic-bezier(.22,.61,.36,1),box-shadow .9s ease;
+  cursor:zoom-in;
+}
+.ch-frame:hover{transform:rotate(0);box-shadow:0 30px 70px rgba(20,19,16,.28);}
+.ch-frame img{display:block;max-height:min(58vh,540px);max-width:100%;width:auto;height:auto;object-fit:contain;}
+.ch-thumbs{display:flex;gap:9px;justify-content:center;padding:4px 0 16px;}
+.ch-thumbs:empty{display:none;}
+.ch-thumbs button{
+  width:50px;height:50px;padding:0;border:1px solid transparent;background:none;
+  cursor:pointer;overflow:hidden;opacity:.55;transition:opacity .4s ease,border-color .4s ease;
+}
+.ch-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+.ch-thumbs button:hover{opacity:.85;}
+.ch-thumbs button.on{border-color:rgba(20,19,16,.45);opacity:1;}
+.ch-index{display:flex;flex-direction:column;gap:12px;}
+.ch-item{
+  display:flex;align-items:center;gap:12px;width:100%;
+  background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit;
+}
+.ch-item::before{
+  content:'';flex:0 0 auto;width:24px;height:1px;background:rgba(20,19,16,.32);
+  transition:width .45s ease,background .45s ease;
+}
+.ch-item:hover::before,.ch-item.on::before{width:40px;background:var(--highlight);}
+.ch-item .no{
+  flex:0 0 16px;font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:11px;letter-spacing:.08em;color:rgba(20,19,16,.5);
+}
+.ch-item .nm{
+  font-family:var(--serif-zh);font-weight:300;font-size:12.5px;line-height:1.5;
+  letter-spacing:.02em;color:rgba(20,19,16,.8);transition:color .45s ease;
+}
+.ch-item .nm em{
+  display:block;font-family:var(--serif);font-style:italic;font-size:11px;
+  color:rgba(20,19,16,.52);margin-top:2px;letter-spacing:.02em;
+}
+.ch-item:hover .nm,.ch-item.on .nm{color:var(--highlight);}
+.ch-item.on .no{color:var(--highlight);}
+
 .exh-back{display:inline-block;margin-bottom:30px;font-family:var(--serif);font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;}
 .exh-back:hover{color:var(--primary);}
 .exh-title{font-family:var(--serif),var(--serif-zh);font-weight:400;font-size:clamp(20px,2.4vw,28px);margin-bottom:12px;}
 .exh-meta{font-family:var(--serif);font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;}
 .exh-body{font-family:var(--serif-zh);font-weight:300;font-size:15px;line-height:2.1;letter-spacing:.04em;max-width:680px;margin-bottom:36px;}
-.exh-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
-.exh-grid figure{overflow:hidden;border-radius:6px;background:var(--paper);}
-.exh-grid img{width:100%;height:100%;object-fit:cover;}
-.exh-cap{margin-top:12px;display:flex;justify-content:space-between;gap:14px;}
-.exh-cap .t{font-family:var(--serif);font-size:15px;}
-.exh-cap .m{font-family:var(--serif);font-weight:300;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 
 /* poem index — mirror hero nav */
 .poem-index-list{display:flex;flex-direction:column;gap:26px;max-width:62%;}
@@ -744,14 +826,26 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
   #bg-wrap{height:52%;right:2%;bottom:4%;}
   #hero-flower{display:none;}
   .level-inner{padding:50px 24px 90px;}
+  .level-wander .level-inner{display:flex;flex-direction:column;min-height:100vh;padding-bottom:24px;}
+  .level-wander .wall-strip{margin-top:auto;}
+  .level-wander .strip-foot{margin-bottom:auto;}
   .about-layout{grid-template-columns:1fr;gap:34px;}
   .about-photo{position:static;max-width:320px;margin:0 auto;}
   .poem-illus{display:none;}
   .poem-side-illus{flex-direction:column;gap:28px;}
   .poem-side{flex:0 0 auto;width:100%;height:56vh;}
   .poem-side img{height:100%;object-fit:contain;}
-  .curator-layout{flex-direction:column;gap:32px;}
-  .curator-side{flex:0 0 auto;width:100%;}
+  .ch-split{flex-direction:column;height:auto;min-height:100vh;overflow:visible;}
+  .ch-pane{flex:0 0 auto;padding:44px 24px 30px;overflow:visible;background:none;}
+  .ch-title{font-size:26px;}
+  .ch-copy p{font-size:13px;}
+  .ch-view{padding:26px 20px 30px;}
+  .ch-chapter{position:static;display:block;margin-bottom:18px;text-align:right;font-size:9px;letter-spacing:.26em;}
+  .ch-photo{padding:6px 0 16px;}
+  .ch-frame img{max-height:52vh;}
+  .ch-thumbs button{width:44px;height:44px;}
+  .ch-index{gap:14px;padding-bottom:10px;}
+  .ch-item .nm{font-size:12px;}
   .work-grid{grid-template-columns:1fr;gap:38px;}
   .wall-grid{--strip-h:clamp(180px,40vh,300px);height:calc(var(--strip-h) + 86px);gap:34px;}
   .wall-grid .work-cap{flex-wrap:wrap;row-gap:3px;}
@@ -848,15 +942,17 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 </div>
 
 <!-- ===== LEVEL: PAINTING ===== -->
-<section class="level" id="level-oil">
+<section class="level level-wander" id="level-oil">
   <div class="level-inner">
     <span class="level-back" data-back>← Return</span>
     <header class="level-head">
       <div class="eyebrow">油画 &amp; 插画</div>
       <h2 class="level-title">Oils and Illustrations</h2>
       <p class="lede">Oils that hold a softened, ordinary light, and gouache illustrations of people paused together — café crowds, a shared table, an afternoon on striped sofas.</p>
+      <p class="strip-hint"><span class="arw">&rarr;</span>drag, scroll, or wander &mdash; the wall continues</p>
     </header>
-    <div class="work-grid" id="oil-grid">
+    <div class="wall-strip">
+    <div class="wall-grid" id="oil-grid">
       <article class="work-card">
         <figure data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BegybuOAfoKOpox8lficWMIjnlb" data-cap="Harbour in Violet Light">
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BegybuOAfoKOpox8lficWMIjnlb" alt="Harbour in Violet Light">
@@ -966,11 +1062,16 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
         <div class="work-cap"><span class="work-title">山居 · Mountain Dwelling</span><span class="work-meta">Oil on canvas · 60 × 80 cm</span></div>
       </article>
     </div>
+    </div>
+    <div class="strip-foot">
+      <span class="strip-count">01 / 16</span>
+      <span class="strip-line"><i class="strip-bar"></i></span>
+    </div>
   </div>
 </section>
 
 <!-- ===== LEVEL: WORKS ON PAPER ===== -->
-<section class="level" id="level-watercolor">
+<section class="level level-wander" id="level-watercolor">
   <div class="level-inner">
     <span class="level-back" data-back>← Return</span>
     <header class="level-head">
@@ -1171,43 +1272,51 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 
 <!-- ===== LEVEL: CURATOR NOTES ===== -->
 <section class="level" id="level-curator">
-  <div class="level-inner">
-    <span class="level-back" data-back>← Return</span>
-    <header class="level-head">
-      <div class="eyebrow">策展人手记</div>
-      <h2 class="level-title">Curator's Notes</h2>
-      <p class="lede">Notes on exhibitions, artists and the thinking between works.</p>
-    </header>
-    <div class="curator-layout">
-      <div class="curator-text">
-        <div class="journal-note">
-          <div class="journal-note-title">为什么坚持做素人展？ · Why We Keep the Amateur Show</div>
-          <p class="journal-note-body"><span class="wind-line" style="animation-delay:0s;">“东莞素人展”，一个以自由的精神为基础，以自由表达艺术家的世界观为目的，不受权威左右的公开征集展。</span></p>
-          <p class="journal-note-body"><span class="wind-line" style="animation-delay:.35s;">因此参展没有审查，没有任何奖项。它是由广泛的业余爱好者和少量的职业艺术家组成。通过自由民主的运营，重视各自的个性，给那些散落民间、怀抱艺术梦想的艺术爱好者，搭建一个可被更多观众知晓和了解的平台！</span></p>
-          <p class="journal-note-body"><span class="wind-line" style="animation-delay:.7s;">修拉、西尼亚克、梵高、卢梭、罗特雷克、塞尚、夏加尔、莫迪利亚尼、马蒂斯、卢奥、雷杰等大师们，也曾将这类展览作为有力的发表机构被世人认可。</span></p>
+  <div class="ch-split">
+    <div class="ch-pane">
+      <span class="level-back" data-back>&larr; Return</span>
+
+      <div class="ch-main" id="curator-main">
+        <div class="eyebrow">策展人手记 · Dongguan</div>
+        <h2 class="ch-title">Why we keep the <em>amateur show</em>.</h2>
+        <p class="ch-sub">为什么坚持做素人展？</p>
+        <div class="ch-copy">
+          <p>“东莞素人展”，一个以自由的精神为基础，以自由表达艺术家的世界观为目的，不受权威左右的公开征集展。</p>
+          <p>因此参展没有审查，没有任何奖项。它是由广泛的业余爱好者和少量的职业艺术家组成。通过自由民主的运营，重视各自的个性，给那些散落民间、怀抱艺术梦想的艺术爱好者，搭建一个可被更多观众知晓和了解的平台。</p>
+          <p>修拉、西尼亚克、梵高、卢梭、罗特雷克、塞尚、夏加尔、莫迪利亚尼、马蒂斯、卢奥、雷杰等大师们，也曾将这类展览作为有力的发表机构被世人认可。</p>
         </div>
-        <div class="exh-list">
-          <button class="exh-item" data-exh="exh1">
-            <span class="exh-no">01</span>
-            <span class="exh-name">“繁花似锦”——第一届东莞市素人艺术家群展<small>A Feast of Blooms · First Dongguan Amateur Artists Group Show</small></span>
-          </button>
-          <button class="exh-item" data-exh="exh2">
-            <span class="exh-no">02</span>
-            <span class="exh-name">“印象东莞”——第二届东莞市素人艺术家群展<small>Impressions of Dongguan · Second Dongguan Amateur Artists Group Show</small></span>
-          </button>
-          <button class="exh-item" data-exh="exh3">
-            <span class="exh-no">03</span>
-            <span class="exh-name">“假日”——戴猛兰油画个展<small>Holiday · Solo Oil Painting Exhibition by Dai Xiaolan</small></span>
-          </button>
-        </div>
+        <p class="ch-close">No jury, no prizes &mdash; only the freedom to look at a city through the eyes of its amateurs.</p>
+        <p class="ch-sig">III &middot; 策展人手记 &middot; A Living Archive</p>
       </div>
-      <aside class="curator-side">
-        <img class="curator-side-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YKu7btKrLolEh6xeDipcS79jnvf" alt="On-site viewing at the exhibition">
-      </aside>
+
+      <div class="ch-main ch-detail" id="curator-detail" style="display:none;">
+        <span class="ch-backlink" id="curator-back">&larr; The notes</span>
+        <div id="curator-detail-body"></div>
+      </div>
     </div>
-    <div id="exh-detail" style="display:none;">
-      <span class="exh-back" id="exh-back">← 回到展览目录 · Back to exhibitions</span>
-      <div id="exh-detail-body"></div>
+
+    <div class="ch-view">
+      <span class="ch-chapter">Chapter 03 / Curator's Notes</span>
+      <div class="ch-photo">
+        <figure class="ch-frame" id="curator-frame" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YKu7btKrLolEh6xeDipcS79jnvf" data-cap="On-site viewing at the exhibition">
+          <img id="curator-photo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YKu7btKrLolEh6xeDipcS79jnvf" alt="On-site viewing at the exhibition">
+        </figure>
+      </div>
+      <div class="ch-thumbs" id="curator-thumbs"></div>
+      <div class="ch-index" id="curator-index">
+        <button class="ch-item" data-exh="exh1">
+          <span class="no">i</span>
+          <span class="nm">“繁花似锦”——第一届东莞市素人艺术家群展<em>A Feast of Blooms &middot; 2024</em></span>
+        </button>
+        <button class="ch-item" data-exh="exh2">
+          <span class="no">ii</span>
+          <span class="nm">“印象东莞”——第二届东莞市素人艺术家群展<em>Impressions of Dongguan &middot; 2025</em></span>
+        </button>
+        <button class="ch-item" data-exh="exh3">
+          <span class="no">iii</span>
+          <span class="nm">“假日”——戴猛兰油画个展<em>Holiday &middot; Solo Exhibition &middot; 2026</em></span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -1637,7 +1746,7 @@ leaving me only a faint, fading echo.</p>
       lv.style.display='block'; lv.scrollTop=0;
       if(key==='poetry'){ showPoemIndex(); }
       if(key==='curator'){ showExhIndex(); }
-      requestAnimationFrame(function(){ lv.classList.add('active'); if(key==='watercolor'&&window.__layoutStrip) window.__layoutStrip(); });
+      requestAnimationFrame(function(){ lv.classList.add('active'); if(window.__wanderLayout&&window.__wanderLayout[key]) window.__wanderLayout[key](); });
       observeCards(lv);
       white.classList.remove('raise');
     }, 300);
@@ -1747,10 +1856,15 @@ leaving me only a faint, fading echo.</p>
   poemBack.addEventListener('click',showPoemIndex);
 
   /* ---- exhibition index / detail ---- */
-  var exhLayout=document.querySelector('#level-curator .curator-layout');
-  var exhDetail=document.getElementById('exh-detail');
-  var exhDetailBody=document.getElementById('exh-detail-body');
-  var exhBack=document.getElementById('exh-back');
+  var curatorMain=document.getElementById('curator-main');
+  var curatorDetail=document.getElementById('curator-detail');
+  var curatorDetailBody=document.getElementById('curator-detail-body');
+  var curatorFrame=document.getElementById('curator-frame');
+  var curatorPhoto=document.getElementById('curator-photo');
+  var curatorThumbs=document.getElementById('curator-thumbs');
+  var curatorIndex=document.getElementById('curator-index');
+  var curatorDefault={src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YKu7btKrLolEh6xeDipcS79jnvf',cap:'On-site viewing at the exhibition',alt:'On-site viewing at the exhibition'};
+  var curatorActive=null;
   var MOUNT='https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/';
   var exhData={
     exh1:{
@@ -1792,28 +1906,62 @@ leaving me only a faint, fading echo.</p>
       ]
     }
   };
+  function setCuratorPhoto(src,cap,alt){
+    if(!src) return;
+    curatorPhoto.src=src; curatorPhoto.alt=alt||cap||'';
+    if(curatorFrame){ curatorFrame.dataset.src=src; curatorFrame.dataset.cap=cap||''; }
+  }
+  function buildThumbs(images){
+    if(!curatorThumbs) return;
+    curatorThumbs.innerHTML='';
+    if(!images||images.length<2) return;
+    images.forEach(function(im,i){
+      var b=document.createElement('button');
+      b.type='button'; b.className=i===0?'on':'';
+      b.innerHTML='<img src="'+im.src+'" alt="'+(im.t||'')+'">';
+      b.addEventListener('click',function(){
+        curatorThumbs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        setCuratorPhoto(im.src,(im.t||'')+(im.m?' · '+im.m:''),im.t);
+      });
+      curatorThumbs.appendChild(b);
+    });
+  }
+  function markCuratorIndex(id){
+    if(!curatorIndex) return;
+    curatorIndex.querySelectorAll('.ch-item').forEach(function(b){
+      b.classList.toggle('on', b.dataset.exh===id);
+    });
+  }
   function showExhIndex(){
-    exhDetail.style.display='none';
-    exhLayout.style.display='flex';
+    curatorActive=null;
+    if(curatorDetail) curatorDetail.style.display='none';
+    if(curatorMain) curatorMain.style.display='flex';
+    if(curatorThumbs) curatorThumbs.innerHTML='';
+    setCuratorPhoto(curatorDefault.src,curatorDefault.cap,curatorDefault.alt);
+    markCuratorIndex(null);
   }
   function openExh(id){
     var d=exhData[id]; if(!d) return;
-    var imgs=(d.images||[]).map(function(im){
-      return '<figure><img src="'+im.src+'" alt="'+im.t+'"><figcaption class="exh-cap"><span class="t">'+im.t+'</span><span class="m">'+im.m+'</span></figcaption></figure>';
-    }).join('');
-    exhDetailBody.innerHTML=
+    curatorActive=id;
+    var imgs=d.images||[];
+    curatorDetailBody.innerHTML=
       '<h3 class="exh-title">'+d.zh+'</h3>'+
-      '<div class="exh-meta">'+d.en+' · '+d.meta+'</div>'+
+      '<div class="exh-meta"><span class="en">'+d.en+'</span><span class="mt">'+d.meta+'</span></div>'+
       '<p class="exh-body">'+d.body+'</p>'+
-      (imgs?'<div class="exh-grid">'+imgs+'</div>':'');
-    exhLayout.style.display='none';
-    exhDetail.style.display='block';
-    exhDetail.scrollIntoView({behavior:'smooth',block:'start'});
+      '<p class="ch-sig">III &middot; 策展人手记 &middot; A Living Archive</p>';
+    if(curatorMain) curatorMain.style.display='none';
+    curatorDetail.style.display='flex';
+    if(curatorDetail) curatorDetail.scrollTop=0;
+    buildThumbs(imgs);
+    if(imgs.length){ setCuratorPhoto(imgs[0].src,(imgs[0].t||'')+(imgs[0].m?' · '+imgs[0].m:''),imgs[0].t); }
+    markCuratorIndex(id);
+    if(window.__splitFloat) setTimeout(window.__splitFloat,30);
   }
-  document.querySelectorAll('.exh-item').forEach(function(btn){
+  document.querySelectorAll('#curator-index .ch-item').forEach(function(btn){
     btn.addEventListener('click',function(){ openExh(btn.dataset.exh); });
   });
-  exhBack.addEventListener('click',showExhIndex);
+  document.getElementById('curator-back').addEventListener('click',showExhIndex);
 
   /* ---- lightbox ---- */
   var lightbox=document.getElementById('lightbox');
@@ -1829,95 +1977,105 @@ leaving me only a faint, fading echo.</p>
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function(e){ if(e.target===lightbox) closeLightbox(); });
 
-  /* ---- watercolour strip: drag / scroll / wander ---- */
-  var wallGrid=document.querySelector('#level-watercolor .wall-grid');
-  var stripCount=document.getElementById('strip-count');
-  var stripBar=document.getElementById('strip-bar');
-  if(wallGrid){
-    var stripCards=Array.prototype.slice.call(wallGrid.querySelectorAll('.work-card'));
+  /* ---- wandering walls: drag / scroll / wander ---- */
+  function initWander(levelEl){
+    if(!levelEl) return null;
+    var grid=levelEl.querySelector('.wall-grid');
+    if(!grid) return null;
+    var countEl=levelEl.querySelector('.strip-count');
+    var barEl=levelEl.querySelector('.strip-bar');
+    var headEl=levelEl.querySelector('.level-head');
+    var footEl=levelEl.querySelector('.strip-foot');
+    var cards=Array.prototype.slice.call(grid.querySelectorAll('.work-card'));
     function pad2(n){ return (n<10?'0':'')+n; }
-    function updateStrip(){
-      var max=wallGrid.scrollWidth-wallGrid.clientWidth;
-      var p=max>0?Math.min(1,Math.max(0,wallGrid.scrollLeft/max)):0;
-      if(stripBar) stripBar.style.setProperty('--p',(0.08+p*0.92).toFixed(3));
-      var g=wallGrid.getBoundingClientRect(), mid=g.left+g.width*0.5, idx=0;
-      stripCards.forEach(function(c,i){ var r=c.getBoundingClientRect(); if(r.left+r.width*0.5<mid) idx=i; });
-      if(stripCount) stripCount.textContent=pad2(idx+1)+' / '+pad2(stripCards.length);
+    function update(){
+      var max=grid.scrollWidth-grid.clientWidth;
+      var p=max>0?Math.min(1,Math.max(0,grid.scrollLeft/max)):0;
+      if(barEl) barEl.style.setProperty('--p',(0.08+p*0.92).toFixed(3));
+      var g=grid.getBoundingClientRect(), mid=g.left+g.width*0.5, idx=0;
+      cards.forEach(function(c,i){ var r=c.getBoundingClientRect(); if(r.left+r.width*0.5<mid) idx=i; });
+      if(countEl) countEl.textContent=pad2(idx+1)+' / '+pad2(cards.length);
     }
-    var lvEl=document.getElementById('level-watercolor');
-    var headEl=lvEl?lvEl.querySelector('.level-head'):null;
-    var footEl=lvEl?lvEl.querySelector('.strip-foot'):null;
-    function layoutStrip(){
-      if(!lvEl||!lvEl.classList.contains('active')) return;
-      var lvTop=lvEl.getBoundingClientRect().top;
+    function layout(){
+      if(!levelEl.classList.contains('active')) return;
+      var lvTop=levelEl.getBoundingClientRect().top;
       var headBottom=headEl?Math.max(0,headEl.getBoundingClientRect().bottom-lvTop):0;
       var footH=footEl?footEl.offsetHeight:0;
-      var avail=lvEl.clientHeight-headBottom-footH-58;
+      var avail=levelEl.clientHeight-headBottom-footH-58;
       var gh=Math.max(230,Math.round(avail));
       var ih=Math.max(150,gh-104);
       if(window.innerWidth<640){ ih=Math.min(ih,Math.round(window.innerWidth*0.62)); gh=ih+104; }
-      wallGrid.style.height=gh+'px';
-      wallGrid.style.setProperty('--strip-h',ih+'px');
-      updateStrip();
+      grid.style.height=gh+'px';
+      grid.style.setProperty('--strip-h',ih+'px');
+      update();
     }
-    window.__layoutStrip=layoutStrip;
-    wallGrid.addEventListener('scroll',updateStrip,{passive:true});
-    updateStrip();
-    window.addEventListener('resize',function(){ layoutStrip(); updateStrip(); });
-    window.addEventListener('load',function(){ layoutStrip(); updateStrip(); });
+    grid.addEventListener('scroll',update,{passive:true});
+    update();
+    window.addEventListener('resize',function(){ layout(); update(); });
 
     var dragging=false,startX=0,startLeft=0,moved=0,lastX=0,lastT=0,vel=0,glideId=0;
-    wallGrid.addEventListener('pointerdown',function(e){
+    grid.addEventListener('pointerdown',function(e){
       if(e.pointerType==='touch') return;
-      dragging=true; moved=0; startX=e.clientX; startLeft=wallGrid.scrollLeft;
+      dragging=true; moved=0; startX=e.clientX; startLeft=grid.scrollLeft;
       lastX=e.clientX; lastT=performance.now(); vel=0;
-      wallGrid.classList.add('is-drag');
+      grid.classList.add('is-drag');
       if(glideId) cancelAnimationFrame(glideId);
-      if(wallGrid.setPointerCapture){ try{ wallGrid.setPointerCapture(e.pointerId); }catch(err){} }
+      if(grid.setPointerCapture){ try{ grid.setPointerCapture(e.pointerId); }catch(err){} }
     });
-    wallGrid.addEventListener('pointermove',function(e){
+    grid.addEventListener('pointermove',function(e){
       if(!dragging) return;
       var dx=e.clientX-startX; if(Math.abs(dx)>moved) moved=Math.abs(dx);
-      wallGrid.scrollLeft=startLeft-dx;
+      grid.scrollLeft=startLeft-dx;
       var now=performance.now(), dt=now-lastT;
       if(dt>0){ vel=(e.clientX-lastX)/dt; lastX=e.clientX; lastT=now; }
     });
     function endDrag(){
       if(!dragging) return;
-      dragging=false; wallGrid.classList.remove('is-drag');
+      dragging=false; grid.classList.remove('is-drag');
       if(moved>6){
         window.__stripDragged=true;
         setTimeout(function(){ window.__stripDragged=false; },600);
         var v=vel*15;
         (function glide(){
           if(Math.abs(v)<0.35) return;
-          wallGrid.scrollLeft-=v; v*=0.93; glideId=requestAnimationFrame(glide);
+          grid.scrollLeft-=v; v*=0.93; glideId=requestAnimationFrame(glide);
         })();
       }
     }
-    wallGrid.addEventListener('pointerup',endDrag);
-    wallGrid.addEventListener('pointercancel',endDrag);
-    wallGrid.addEventListener('pointerleave',endDrag);
+    grid.addEventListener('pointerup',endDrag);
+    grid.addEventListener('pointercancel',endDrag);
+    grid.addEventListener('pointerleave',endDrag);
 
     document.addEventListener('keydown',function(e){
-      if(!lvEl||!lvEl.classList.contains('active')) return;
-      var max=wallGrid.scrollWidth-wallGrid.clientWidth;
+      if(!levelEl.classList.contains('active')) return;
+      var max=grid.scrollWidth-grid.clientWidth;
       if(max<=0) return;
-      var step=Math.round(wallGrid.clientWidth*0.42);
-      if(e.key==='ArrowRight'){ e.preventDefault(); wallGrid.scrollLeft+=step; }
-      else if(e.key==='ArrowLeft'){ e.preventDefault(); wallGrid.scrollLeft-=step; }
+      var step=Math.round(grid.clientWidth*0.42);
+      if(e.key==='ArrowRight'){ e.preventDefault(); grid.scrollLeft+=step; }
+      else if(e.key==='ArrowLeft'){ e.preventDefault(); grid.scrollLeft-=step; }
     });
-    wallGrid.addEventListener('wheel',function(e){
-      var max=wallGrid.scrollWidth-wallGrid.clientWidth;
+    grid.addEventListener('wheel',function(e){
+      var max=grid.scrollWidth-grid.clientWidth;
       if(max<=0) return;
       var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
       if(!d) return;
-      var can=(d>0&&wallGrid.scrollLeft<max-1)||(d<0&&wallGrid.scrollLeft>1);
+      var can=(d>0&&grid.scrollLeft<max-1)||(d<0&&grid.scrollLeft>1);
       if(!can) return;
       e.preventDefault();
-      wallGrid.scrollLeft=wallGrid.scrollLeft+d*1.1;
+      grid.scrollLeft=grid.scrollLeft+d*1.1;
     },{passive:false});
+    return layout;
   }
+  var wanderLayouts={};
+  ['level-watercolor','level-oil'].forEach(function(id){
+    var lv=document.getElementById(id);
+    var fn=initWander(lv);
+    if(fn) wanderLayouts[id.replace('level-','')]=fn;
+  });
+  window.__wanderLayout=wanderLayouts;
+  window.addEventListener('load',function(){
+    Object.keys(wanderLayouts).forEach(function(k){ wanderLayouts[k](); });
+  });
 
   /* ---- overlays ---- */
   function setupOverlay(openId, ovId, closeId){
@@ -2177,9 +2335,9 @@ leaving me only a faint, fading echo.</p>
   /* ---- 逐字漂浮：所有子页通用 ---- */
   (function(){
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var STRONG='.eyebrow,.level-title,.poem-title,.exh-title,.about-text h2,.overlay h2';
-    var SOFT='.lede,.work-title,.work-meta,.exh-name,.exh-meta,.exh-cap,.poem-note,.poem-byline,.video-empty';
-    var BLOCK='.poem-stanza,.poem-translation,.exh-body,.about-copy,.about-cv';
+    var STRONG='.eyebrow,.level-title,.poem-title,.exh-title,.about-text h2,.overlay h2,.ch-title';
+    var SOFT='.lede,.work-title,.work-meta,.exh-name,.exh-meta,.exh-cap,.poem-note,.poem-byline,.video-empty,.ch-item .nm';
+    var BLOCK='.poem-stanza,.poem-translation,.exh-body,.about-copy,.about-cv,.ch-copy,.ch-close';
 
     function split(el,cfg){
       if(!el||el.nodeType!==1||el.dataset.flDone) return;
