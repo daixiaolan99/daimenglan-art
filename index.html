@@ -298,13 +298,13 @@ body.awakened-soul .sound-btn{opacity:.75;}
 .letter.scatter-out{
   opacity:0;filter:blur(7px);
   transform:translate3d(var(--out-x,0px),var(--out-y,0px),0) rotate(var(--out-r,0deg)) scale(var(--out-s,.3));
-  transition:transform 2.8s cubic-bezier(.3,.4,.4,1),opacity 2.6s ease,filter 2.2s ease;
+  transition:transform 3.8s cubic-bezier(.3,.4,.4,1),opacity 3.6s ease,filter 3s ease;
 }
 .dust{
   position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;
   background:var(--primary);opacity:0;pointer-events:none;
 }
-.letter.scatter-out .dust{animation:dustFly 2.4s ease-out forwards;}
+.letter.scatter-out .dust{animation:dustFly 3.4s ease-out forwards;}
 @keyframes dustFly{
   0%{opacity:.55;transform:translate(-50%,-50%) translate(0,0) scale(1);filter:blur(0);}
   100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) scale(.15);filter:blur(2px);}
@@ -332,6 +332,29 @@ body.awakened-soul .sound-btn{opacity:.75;}
   font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;
 }
 .level-back:hover{color:var(--primary);}
+
+/* ===== 全站文字漂浮（逐字） ===== */
+.flw{display:inline-block;white-space:nowrap;vertical-align:baseline;}
+.fl{
+  display:inline-block;transform-origin:50% 78%;
+  animation:flDrift var(--fd,8.5s) cubic-bezier(.37,.02,.4,1) infinite alternate;
+  animation-delay:var(--fdel,0s);
+}
+@keyframes flDrift{
+  0%{transform:translate3d(0,0,0) rotate(0deg);}
+  50%{transform:translate3d(var(--fx,1.6px),var(--fy,-4px),0) rotate(var(--fr,.7deg));}
+  100%{transform:translate3d(calc(var(--fx,1.6px) * -.8),calc(var(--fy,-4px) * .22),0) rotate(calc(var(--fr,.7deg) * -.75));}
+}
+@media (prefers-reduced-motion: reduce){ .fl{animation:none !important;} }
+.fl-block{
+  animation:flBlockDrift var(--fd,11s) ease-in-out infinite alternate;
+  animation-delay:var(--fdel,0s);will-change:transform;
+}
+@keyframes flBlockDrift{
+  0%{transform:translate3d(0,0,0) rotate(0deg);}
+  50%{transform:translate3d(2.4px,-5.5px,0) rotate(.32deg);}
+  100%{transform:translate3d(-2px,1.6px,0) rotate(-.28deg);}
+}
 
 /* work grid */
 .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 40px;}
@@ -1390,21 +1413,20 @@ leaving me only a faint, fading echo.</p>
       l.style.setProperty('--out-y', outY+'px');
       l.style.setProperty('--out-r', outR+'deg');
       l.style.setProperty('--out-s', outS.toFixed(2));
-      l.style.transitionDelay = (i*0.09+Math.random()*0.3)+'s';
+      l.style.transitionDelay = (i*0.13+Math.random()*0.45)+'s';
     });
-    /* 文字完整显示后停顿 1 秒，再开始灰尘消散 */
+    /* 点击后停留一会儿，再逐字慢慢化作灰尘 */
     setTimeout(function(){
       letters.forEach(function(l){
         requestAnimationFrame(function(){ l.classList.add('scatter-out'); });
       });
       document.body.classList.add('awakened-soul');
       gate.classList.add('dismissed');
-    },1000);
-    setTimeout(function(){ gate.style.opacity='0'; },4000);
-    setTimeout(function(){ gate.remove(); },7500);
+    },1300);
+    setTimeout(function(){ gate.style.opacity='0'; },6600);
+    setTimeout(function(){ gate.remove(); },9200);
     awakened = true;
   }
-  gate.addEventListener('mouseenter', crossGate);
   gate.addEventListener('click', crossGate);
 
   /* ---- subtle mouse parallax on hero ---- */
@@ -1905,6 +1927,90 @@ leaving me only a faint, fading echo.</p>
       var resume=function(){ window.removeEventListener('pointerdown',resume); if(a.paused) on(); };
       window.addEventListener('pointerdown',resume);
     }
+  })();
+
+  /* ---- 逐字漂浮：所有子页通用 ---- */
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var STRONG='.eyebrow,.level-title,.poem-title,.exh-title,.about-text h2,.overlay h2';
+    var SOFT='.lede,.work-title,.work-meta,.exh-name,.exh-meta,.exh-cap,.poem-note,.poem-byline,.video-empty,.about-name,.about-num';
+    var BLOCK='.poem-stanza,.poem-translation,.exh-body,.about-text p,.cv-role';
+
+    function split(el,cfg){
+      if(!el||el.nodeType!==1||el.dataset.flDone) return;
+      el.dataset.flDone='1';
+      var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+      while((n=walker.nextNode())){ if(n.nodeValue&&n.nodeValue.trim()) nodes.push(n); }
+      nodes.forEach(function(node){
+        if(node.parentNode&&node.parentNode.classList&&node.parentNode.classList.contains('fl')) return;
+        var txt=node.nodeValue,frag=document.createDocumentFragment(),word=null;
+        function flushWord(){ if(word){ frag.appendChild(word); word=null; } }
+        for(var i=0;i<txt.length;i++){
+          var ch=txt.charAt(i);
+          if(/\s/.test(ch)){ flushWord(); frag.appendChild(document.createTextNode(ch)); continue; }
+          if(!word){ word=document.createElement('span'); word.className='flw'; }
+          var sp=document.createElement('span');
+          sp.className='fl'; sp.textContent=ch;
+          sp.style.setProperty('--fx',((Math.random()*2-1)*cfg.x).toFixed(2)+'px');
+          sp.style.setProperty('--fy',(-cfg.y-Math.random()*cfg.y).toFixed(2)+'px');
+          sp.style.setProperty('--fr',((Math.random()*2-1)*cfg.r).toFixed(2)+'deg');
+          sp.style.setProperty('--fd',(cfg.d+Math.random()*2.4).toFixed(2)+'s');
+          sp.style.animationDelay=(-Math.random()*cfg.d).toFixed(2)+'s';
+          word.appendChild(sp);
+        }
+        flushWord();
+        node.parentNode.replaceChild(frag,node);
+      });
+    }
+
+    var CFG_STRONG={x:2.4,y:5.2,r:1.15,d:8.2};
+    var CFG_SOFT={x:1.5,y:2.8,r:.55,d:9.4};
+
+    function blockFloat(el){
+      if(!el||el.nodeType!==1||el.dataset.flbDone) return;
+      el.dataset.flbDone='1';
+      el.classList.add('fl-block');
+      el.style.setProperty('--fd',(9.5+Math.random()*4).toFixed(2)+'s');
+      el.style.animationDelay=(-Math.random()*10).toFixed(2)+'s';
+    }
+
+    function scan(root){
+      if(!root||root.nodeType!==1) return;
+      var i,els;
+      els=root.querySelectorAll(STRONG);
+      for(i=0;i<els.length;i++) split(els[i],CFG_STRONG);
+      if(root.matches&&root.matches(STRONG)) split(root,CFG_STRONG);
+      els=root.querySelectorAll(SOFT);
+      for(i=0;i<els.length;i++) split(els[i],CFG_SOFT);
+      if(root.matches&&root.matches(SOFT)) split(root,CFG_SOFT);
+      els=root.querySelectorAll(BLOCK);
+      for(i=0;i<els.length;i++) blockFloat(els[i]);
+      if(root.matches&&root.matches(BLOCK)) blockFloat(root);
+    }
+
+    window.__splitFloat=scan;
+
+    var zones=document.querySelectorAll('.level, #about-overlay, #lightbox');
+    for(var k=0;k<zones.length;k++) scan(zones[k]);
+
+    /* 后续动态插入的文字（展览详情、图注、加载更多）也补上 */
+    var mo=new MutationObserver(function(muts){
+      for(var m=0;m<muts.length;m++){
+        var added=muts[m].addedNodes;
+        for(var a=0;a<added.length;a++){
+          var nd=added[a];
+          if(nd.nodeType!==1) continue;
+          if(nd.classList&&nd.classList.contains('fl')) continue;
+          if(nd.closest&&nd.closest('[data-fl-done]')) continue;
+          if(nd.matches&&nd.matches(STRONG)) split(nd,CFG_STRONG);
+          else if(nd.matches&&nd.matches(SOFT)) split(nd,CFG_SOFT);
+          else if(nd.matches&&nd.matches(BLOCK)) blockFloat(nd);
+          else scan(nd);
+        }
+      }
+    });
+    var obsZones=document.querySelectorAll('.level, #about-overlay, #lightbox');
+    for(var z=0;z<obsZones.length;z++) mo.observe(obsZones[z],{childList:true,subtree:true});
   })();
 
   /* ---- global Escape ---- */
