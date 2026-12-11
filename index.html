@@ -76,19 +76,23 @@ body.awakened-soul #bg-image{opacity:.75;}
 /* ---- watercolour flowers beside the figure (appears first) ---- */
 #hero-flower{
   position:absolute;left:41%;bottom:1%;height:50%;z-index:1;pointer-events:none;
-  opacity:0;transform:translate3d(0,22px,0) scale(.97);
-  transition:opacity 2.2s ease .3s, transform 2.6s cubic-bezier(.22,.61,.36,1) .3s;
+  opacity:0;transform-origin:50% 100%;
+  transform:translate3d(0,26px,0) scale(.88);
+  transition:opacity 2.1s ease .25s, transform 3.2s cubic-bezier(.16,.84,.3,1) .25s;
 }
 body.awakened-soul #hero-flower{opacity:1;transform:translate3d(0,0,0) scale(1);}
 #hero-flower img{
   display:block;height:100%;width:auto;
-  transform-origin:50% 94%;
-  transform:scaleX(-1);
-  animation:heroFlowerSway 6.4s ease-in-out infinite alternate;
+  transform-origin:50% 96%;
+  transform:scaleX(-1) scale(1);
+  animation:heroFlowerBloom 7.2s cubic-bezier(.45,.05,.35,1) infinite;
 }
-@keyframes heroFlowerSway{
-  from{transform:scaleX(-1) rotate(-1.9deg) translate3d(-4px,0,0);}
-  to{transform:scaleX(-1) rotate(1.9deg) translate3d(4px,-3px,0);}
+/* 收缩 — 盛开 的呼吸节律 */
+@keyframes heroFlowerBloom{
+  0%{transform:scaleX(-1) scale(.955) rotate(-1.3deg) translate3d(-2px,1px,0);}
+  45%{transform:scaleX(-1) scale(1.045) rotate(1.1deg) translate3d(2px,-3px,0);}
+  70%{transform:scaleX(-1) scale(1.015) rotate(.4deg) translate3d(0,-1px,0);}
+  100%{transform:scaleX(-1) scale(.955) rotate(-1.3deg) translate3d(-2px,1px,0);}
 }
 
 /* ---- rain over the whole opening page ---- */
