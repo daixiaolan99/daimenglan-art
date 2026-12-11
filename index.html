@@ -388,21 +388,67 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .work-meta{font-family:var(--serif);font-weight:300;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 
 /* wall photo wall — watercolor & sketch notes */
-.wall-grid{columns:3;column-gap:30px;}
-.wall-grid .work-card{break-inside:avoid;margin-bottom:32px;}
-.wall-grid figure{background:#fff;padding:12px 12px 9px;border-radius:3px;box-shadow:0 12px 28px rgba(20,19,16,.13);transition:transform .6s ease,box-shadow .6s ease;}
-.wall-grid img{height:auto;border-radius:1px;}
-.wall-grid .work-card:nth-child(3n+1) figure{transform:rotate(-1.3deg);}
-.wall-grid .work-card:nth-child(3n+2) figure{transform:rotate(1deg);}
-.wall-grid .work-card:nth-child(3n) figure{transform:rotate(-.5deg);}
-.wall-grid .work-card:hover figure{transform:rotate(0) scale(1.02);box-shadow:0 18px 38px rgba(20,19,16,.18);}
-.wall-grid .work-cap{padding-top:12px;flex-wrap:wrap;row-gap:4px;}
-.wall-grid .work-meta{white-space:normal;}
-.wall-grid .work-card.wall-hidden{display:none;}
-.wall-more-wrap{margin-top:44px;text-align:center;}
-.wall-more{font-family:var(--serif);font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--primary);background:none;border:1px solid var(--line);border-radius:30px;padding:13px 34px;cursor:pointer;transition:all .4s ease;}
-.wall-more:hover{background:var(--primary);color:var(--bg);border-color:var(--primary);}
-.wall-more.is-hidden{display:none;}
+/* watercolour strip — a wall you wander along */
+.wall-strip{position:relative;width:100vw;margin-left:calc(-50vw + 50%);}
+.wall-grid{
+  --strip-h:clamp(220px,52vh,470px);
+  display:flex;align-items:center;gap:clamp(40px,5vw,84px);
+  height:calc(var(--strip-h) + 108px);
+  padding-left:max(clamp(28px,7vw,110px),calc((100vw - 1180px)/2 + 44px));
+  padding-right:clamp(28px,7vw,110px);
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+  cursor:grab;
+}
+.wall-grid::-webkit-scrollbar{display:none;}
+.wall-grid.is-drag{cursor:grabbing;}
+.wall-grid .work-card{
+  flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
+  margin:0;opacity:1;transform:none;transition:none;
+}
+.wall-grid figure{
+  background:#fff;padding:11px 11px 9px;border-radius:2px;
+  box-shadow:0 14px 34px rgba(20,19,16,.13);user-select:none;
+  transform:rotate(-.8deg);
+  transition:transform .8s cubic-bezier(.22,.61,.36,1),box-shadow .8s ease;
+  cursor:zoom-in;
+}
+.wall-grid .work-card:nth-child(3n+2) figure{transform:rotate(.7deg);}
+.wall-grid .work-card:nth-child(4n) figure{transform:rotate(-.35deg);}
+.wall-grid figure:hover{transform:rotate(0);box-shadow:0 20px 44px rgba(20,19,16,.18);}
+.wall-grid img{
+  height:var(--strip-h);width:auto;max-width:none;max-height:none;
+  object-fit:contain;display:block;border-radius:1px;transition:none;
+  -webkit-user-drag:none;user-select:none;
+}
+.wall-grid .work-cap{
+  padding-top:14px;display:block;
+}
+.wall-grid .work-meta{display:block;margin-top:6px;}
+.wall-grid .work-title{font-size:14.5px;display:block;}
+.wall-grid .work-meta{font-size:10px;letter-spacing:.16em;white-space:nowrap;color:var(--muted);}
+.strip-hint{
+  font-family:var(--serif);font-style:italic;font-size:13.5px;letter-spacing:.03em;
+  color:var(--highlight);margin-top:16px;opacity:0;transition:opacity 1.2s ease .5s;
+}
+.strip-hint .arw{margin-right:9px;font-style:normal;}
+.level.active .strip-hint{opacity:.9;}
+#level-watercolor .level-inner{padding-bottom:38px;}
+#level-watercolor .level-head{margin-bottom:22px;}
+.strip-foot{
+  display:flex;align-items:center;gap:22px;
+  padding:20px 0 0;
+}
+.strip-line{flex:1;height:1px;background:var(--line);position:relative;}
+.strip-line i{
+  position:absolute;left:0;top:-.5px;height:2px;width:100%;background:var(--highlight);
+  transform:scaleX(var(--p,.2));transform-origin:left;transition:transform .45s cubic-bezier(.22,.61,.36,1);
+}
+.strip-count{
+  flex:0 0 auto;font-family:var(--serif);font-weight:300;font-size:10.5px;
+  letter-spacing:.26em;color:var(--muted);font-variant-numeric:tabular-nums;
+}
 
 /* video cards */
 .video-card{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
@@ -707,7 +753,9 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
   .curator-layout{flex-direction:column;gap:32px;}
   .curator-side{flex:0 0 auto;width:100%;}
   .work-grid{grid-template-columns:1fr;gap:38px;}
-  .wall-grid{columns:1;column-gap:0;}
+  .wall-grid{--strip-h:clamp(180px,40vh,300px);height:calc(var(--strip-h) + 86px);gap:34px;}
+  .wall-grid .work-cap{flex-wrap:wrap;row-gap:3px;}
+  .wall-grid .work-meta{white-space:normal;}
   .exh-grid{grid-template-columns:1fr;gap:32px;}
 }
 </style>
@@ -929,7 +977,9 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
       <div class="eyebrow">水彩 · 手稿</div>
       <h2 class="level-title">Washes on Paper and Sketch Notes</h2>
       <p class="lede">Lines and soft washes, catching fleeting moments seen in passing.</p>
+      <p class="strip-hint"><span class="arw">&rarr;</span>drag, scroll, or wander &mdash; the wall continues</p>
     </header>
+    <div class="wall-strip">
     <div class="wall-grid">
       <article class="work-card">
         <figure data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PyDhbi05ZoKaXrx2kBDcmBQvnhg" data-cap="Cotton in Bloom">
@@ -1016,8 +1066,11 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
         <div class="work-cap"><span class="work-title">Autumn Park Trees</span><span class="work-meta">Watercolour on paper · 2025</span></div>
       </article>
     </div>
-    <div class="wall-more-wrap">
-      <button class="wall-more" id="wall-more">加载更多 · Load More</button>
+    </div>
+    <div class="strip-foot">
+      <span class="strip-count" id="strip-count">01 / 14</span>
+      <span class="strip-line"><i id="strip-bar"></i></span>
+    </div>
     </div>
   </div>
 </section>
@@ -1584,7 +1637,7 @@ leaving me only a faint, fading echo.</p>
       lv.style.display='block'; lv.scrollTop=0;
       if(key==='poetry'){ showPoemIndex(); }
       if(key==='curator'){ showExhIndex(); }
-      requestAnimationFrame(function(){ lv.classList.add('active'); });
+      requestAnimationFrame(function(){ lv.classList.add('active'); if(key==='watercolor'&&window.__layoutStrip) window.__layoutStrip(); });
       observeCards(lv);
       white.classList.remove('raise');
     }, 300);
@@ -1769,24 +1822,102 @@ leaving me only a faint, fading echo.</p>
   function openLightbox(src,cap){ lbImg.src=src; lbCap.textContent=cap||''; lightbox.classList.add('active'); }
   function closeLightbox(){ lightbox.classList.remove('active'); lbImg.src=''; }
   document.addEventListener('click', function(e){
+    if(window.__stripDragged){ window.__stripDragged=false; e.preventDefault(); return; }
     var f=e.target.closest('figure[data-src]');
     if(f){ openLightbox(f.dataset.src, f.dataset.cap); }
   });
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function(e){ if(e.target===lightbox) closeLightbox(); });
 
-  /* ---- watercolor wall: load more ---- */
+  /* ---- watercolour strip: drag / scroll / wander ---- */
   var wallGrid=document.querySelector('#level-watercolor .wall-grid');
-  var wallCards=wallGrid?Array.prototype.slice.call(wallGrid.querySelectorAll('.work-card')):[];
-  var wallBtn=document.getElementById('wall-more');
-  var WALL_BATCH=3, wallShown=0;
-  function renderWall(){
-    wallCards.forEach(function(c,i){ c.classList.toggle('wall-hidden', i>=wallShown+WALL_BATCH); });
-    wallShown=Math.min(wallShown+WALL_BATCH, wallCards.length);
-    if(wallShown>=wallCards.length){ wallBtn.classList.add('is-hidden'); }
-    observeCards(wallGrid);
+  var stripCount=document.getElementById('strip-count');
+  var stripBar=document.getElementById('strip-bar');
+  if(wallGrid){
+    var stripCards=Array.prototype.slice.call(wallGrid.querySelectorAll('.work-card'));
+    function pad2(n){ return (n<10?'0':'')+n; }
+    function updateStrip(){
+      var max=wallGrid.scrollWidth-wallGrid.clientWidth;
+      var p=max>0?Math.min(1,Math.max(0,wallGrid.scrollLeft/max)):0;
+      if(stripBar) stripBar.style.setProperty('--p',(0.08+p*0.92).toFixed(3));
+      var g=wallGrid.getBoundingClientRect(), mid=g.left+g.width*0.5, idx=0;
+      stripCards.forEach(function(c,i){ var r=c.getBoundingClientRect(); if(r.left+r.width*0.5<mid) idx=i; });
+      if(stripCount) stripCount.textContent=pad2(idx+1)+' / '+pad2(stripCards.length);
+    }
+    var lvEl=document.getElementById('level-watercolor');
+    var headEl=lvEl?lvEl.querySelector('.level-head'):null;
+    var footEl=lvEl?lvEl.querySelector('.strip-foot'):null;
+    function layoutStrip(){
+      if(!lvEl||!lvEl.classList.contains('active')) return;
+      var lvTop=lvEl.getBoundingClientRect().top;
+      var headBottom=headEl?Math.max(0,headEl.getBoundingClientRect().bottom-lvTop):0;
+      var footH=footEl?footEl.offsetHeight:0;
+      var avail=lvEl.clientHeight-headBottom-footH-58;
+      var gh=Math.max(230,Math.round(avail));
+      var ih=Math.max(150,gh-104);
+      if(window.innerWidth<640){ ih=Math.min(ih,Math.round(window.innerWidth*0.62)); gh=ih+104; }
+      wallGrid.style.height=gh+'px';
+      wallGrid.style.setProperty('--strip-h',ih+'px');
+      updateStrip();
+    }
+    window.__layoutStrip=layoutStrip;
+    wallGrid.addEventListener('scroll',updateStrip,{passive:true});
+    updateStrip();
+    window.addEventListener('resize',function(){ layoutStrip(); updateStrip(); });
+    window.addEventListener('load',function(){ layoutStrip(); updateStrip(); });
+
+    var dragging=false,startX=0,startLeft=0,moved=0,lastX=0,lastT=0,vel=0,glideId=0;
+    wallGrid.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='touch') return;
+      dragging=true; moved=0; startX=e.clientX; startLeft=wallGrid.scrollLeft;
+      lastX=e.clientX; lastT=performance.now(); vel=0;
+      wallGrid.classList.add('is-drag');
+      if(glideId) cancelAnimationFrame(glideId);
+      if(wallGrid.setPointerCapture){ try{ wallGrid.setPointerCapture(e.pointerId); }catch(err){} }
+    });
+    wallGrid.addEventListener('pointermove',function(e){
+      if(!dragging) return;
+      var dx=e.clientX-startX; if(Math.abs(dx)>moved) moved=Math.abs(dx);
+      wallGrid.scrollLeft=startLeft-dx;
+      var now=performance.now(), dt=now-lastT;
+      if(dt>0){ vel=(e.clientX-lastX)/dt; lastX=e.clientX; lastT=now; }
+    });
+    function endDrag(){
+      if(!dragging) return;
+      dragging=false; wallGrid.classList.remove('is-drag');
+      if(moved>6){
+        window.__stripDragged=true;
+        setTimeout(function(){ window.__stripDragged=false; },600);
+        var v=vel*15;
+        (function glide(){
+          if(Math.abs(v)<0.35) return;
+          wallGrid.scrollLeft-=v; v*=0.93; glideId=requestAnimationFrame(glide);
+        })();
+      }
+    }
+    wallGrid.addEventListener('pointerup',endDrag);
+    wallGrid.addEventListener('pointercancel',endDrag);
+    wallGrid.addEventListener('pointerleave',endDrag);
+
+    document.addEventListener('keydown',function(e){
+      if(!lvEl||!lvEl.classList.contains('active')) return;
+      var max=wallGrid.scrollWidth-wallGrid.clientWidth;
+      if(max<=0) return;
+      var step=Math.round(wallGrid.clientWidth*0.42);
+      if(e.key==='ArrowRight'){ e.preventDefault(); wallGrid.scrollLeft+=step; }
+      else if(e.key==='ArrowLeft'){ e.preventDefault(); wallGrid.scrollLeft-=step; }
+    });
+    wallGrid.addEventListener('wheel',function(e){
+      var max=wallGrid.scrollWidth-wallGrid.clientWidth;
+      if(max<=0) return;
+      var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+      if(!d) return;
+      var can=(d>0&&wallGrid.scrollLeft<max-1)||(d<0&&wallGrid.scrollLeft>1);
+      if(!can) return;
+      e.preventDefault();
+      wallGrid.scrollLeft=wallGrid.scrollLeft+d*1.1;
+    },{passive:false});
   }
-  if(wallBtn){ wallBtn.addEventListener('click',renderWall); renderWall(); }
 
   /* ---- overlays ---- */
   function setupOverlay(openId, ovId, closeId){
