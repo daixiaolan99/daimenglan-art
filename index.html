@@ -53,7 +53,7 @@ img{display:block;max-width:100%;}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
   mask-composite:intersect;
-  opacity:.0;transition:opacity 1.9s ease 2.2s;
+  opacity:.0;transition:opacity 1.9s ease .15s;
   animation:heroBreathe 5s ease-in-out infinite alternate;
 }
 @keyframes heroFloat{
@@ -78,7 +78,7 @@ body.awakened-soul #bg-image{opacity:.75;}
   position:absolute;left:41%;bottom:1%;height:50%;z-index:1;pointer-events:none;
   opacity:0;transform-origin:50% 100%;
   transform:translate3d(0,26px,0) scale(.88);
-  transition:opacity 2.1s ease .25s, transform 3.2s cubic-bezier(.16,.84,.3,1) .25s;
+  transition:opacity 2s ease 2.7s, transform 3.4s cubic-bezier(.16,.84,.3,1) 2.7s;
 }
 body.awakened-soul #hero-flower{opacity:1;transform:translate3d(0,0,0) scale(1);}
 #hero-flower img{
