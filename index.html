@@ -590,14 +590,89 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .contact-row .v{cursor:pointer;}
 .contact-row .v.copied{color:var(--highlight);}
 
-/* about: text left, portrait right */
-.about-layout{max-width:1080px;display:grid;grid-template-columns:1fr 330px;gap:60px;align-items:start;}
-.about-text{min-width:0;}
-.about-photo{position:sticky;top:90px;margin:0;}
-.about-photo img{width:100%;height:auto;display:block;object-fit:cover;border-radius:3px;box-shadow:0 18px 40px rgba(20,19,16,.18);}
-.about-index{margin-top:38px;display:flex;flex-direction:column;gap:24px;}
-.about-index-item{display:flex;gap:18px;align-items:baseline;width:100%;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:var(--primary);}
-.about-num{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16px;color:var(--highlight);min-width:2.2em;}
+/* about: chapter split — paper text left, image right */
+#about-overlay{overflow:hidden;background-image:none;background:var(--bg);}
+.about-split{position:absolute;inset:0;display:grid;grid-template-columns:46% 54%;}
+.about-pane{
+  position:relative;overflow-y:auto;padding:76px 66px 56px;
+  display:flex;flex-direction:column;min-height:100%;
+  background-color:var(--bg);
+  background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PJz6bY1Q0o5midx5ikQcbKxZnkg');
+  background-size:560px;background-repeat:repeat;
+}
+.about-return{
+  display:inline-block;font-family:var(--serif);font-weight:300;font-size:11px;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--muted);cursor:pointer;
+}
+.about-return:hover{color:var(--highlight);}
+.about-eyebrow{
+  font-family:var(--serif);font-weight:300;font-size:10.5px;letter-spacing:.36em;
+  text-transform:uppercase;color:var(--muted);margin:86px 0 34px;
+}
+.about-line{
+  font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.5vw,32px);
+  line-height:1.52;letter-spacing:.01em;margin:0 0 36px;max-width:560px;
+}
+.about-line em{font-style:italic;color:var(--highlight);}
+.about-copy{
+  font-family:var(--serif);font-weight:200;font-size:15.5px;line-height:2.05;
+  color:var(--primary);max-width:520px;margin:0 0 28px;
+}
+.about-cv{
+  font-family:var(--serif);font-weight:300;font-size:14px;line-height:2.05;
+  color:var(--primary);max-width:520px;
+}
+.about-foot{
+  margin-top:auto;padding-top:64px;
+  position:static;
+  font-family:var(--serif);font-weight:300;font-size:10.5px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);
+}
+.about-visual{position:relative;overflow:hidden;}
+.about-visual::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(28,28,26,.22) 0%,rgba(28,28,26,0) 34%,rgba(28,28,26,0) 56%,rgba(28,28,26,.62) 100%);
+}
+.about-photo{position:absolute;inset:0;margin:0;}
+.about-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.9) brightness(.97) contrast(.98);}
+#about-overlay .overlay-close{display:none;}
+.about-index{text-shadow:0 1px 14px rgba(0,0,0,.45);}
+.about-chapter{
+  position:absolute;top:38px;right:44px;z-index:2;
+  font-family:var(--serif);font-weight:300;font-size:10.5px;letter-spacing:.34em;
+  text-transform:uppercase;color:rgba(255,255,255,.92);
+}
+.about-index{position:absolute;left:46px;bottom:44px;z-index:2;display:flex;flex-direction:column;gap:15px;}
+.about-index-item{
+  display:flex;gap:16px;align-items:baseline;background:none;border:0;padding:0;
+  font:inherit;text-align:left;cursor:pointer;color:rgba(255,255,255,.94);
+  font-family:var(--serif);font-size:15px;letter-spacing:.03em;
+  transition:opacity .5s ease,transform .5s ease;
+}
+.about-index-item:hover{opacity:.72;transform:translateX(4px);}
+.about-num{
+  font-family:var(--serif);font-style:italic;font-weight:300;font-size:11px;
+  letter-spacing:.18em;color:rgba(255,255,255,.6);min-width:2.2em;
+}
+.about-name{font-style:italic;}
+#about-detail{max-width:560px;padding-bottom:40px;}
+.about-back{
+  display:inline-block;margin-top:26px;margin-bottom:34px;font-family:var(--serif);font-weight:300;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);cursor:pointer;
+}
+.about-back:hover{color:var(--highlight);}
+@media (max-width:900px){
+  #about-overlay{overflow-y:auto;}
+  .about-split{position:relative;inset:auto;display:block;}
+  .about-pane{padding:64px 24px 70px;overflow:visible;}
+  .about-eyebrow{margin:44px 0 24px;}
+  .about-foot{position:static;margin-top:46px;}
+  .about-visual{height:58vh;min-height:380px;}
+  .about-chapter{top:22px;right:20px;font-size:9.5px;letter-spacing:.26em;}
+  .about-index{left:22px;bottom:26px;gap:12px;}
+  .about-index-item{font-size:14px;}
+  #about-overlay .overlay-close{display:block;color:var(--primary);top:22px;right:20px;font-size:10px;}
+}
 .about-name{font-family:var(--serif-zh);font-weight:300;font-size:17px;line-height:1.7;}
 .about-name small{display:block;font-family:var(--serif);font-style:italic;font-weight:300;font-size:12px;color:var(--muted);margin-top:2px;}
 .about-index-item:hover .about-name{color:var(--highlight);}
@@ -1303,32 +1378,41 @@ leaving me only a faint, fading echo.</p>
 <!-- ===== ABOUT OVERLAY ===== -->
 <div class="overlay" id="about-overlay">
   <div class="overlay-close" id="about-close">Close</div>
-  <div class="overlay-inner about-layout">
-    <div class="about-text">
+  <div class="about-split">
+    <div class="about-pane">
+      <span class="about-return" id="about-return">&larr; return</span>
+
       <div id="about-main">
-        <h2>About Dai Menglan</h2>
-        <p>Dai Menglan is a painter and poet based in Dongguan, China, who runs the IFree Art Gallery. Her work attends to ordinary scenes of daily life — harbours, tea tables, umbrellas, people at rest — turning fleeting moments into slow, still images, alongside poetry that keeps the same quiet intervals between things.</p>
-        <br>
-        <p class="cv-role">Artist and curator · Director of IFree Art Gallery<br>Member, Dongguan Artists Association · Member, Guangdong Women Painters Association<br>Working in art education, curating and painting since 2015.</p>
-        <div class="about-index">
-          <button class="about-index-item" data-about="exhibitions">
-            <span class="about-num">01</span>
-            <span class="about-name">Selected Exhibitions<small>Fourteen shows · 2021 — 2026</small></span>
-          </button>
-          <button class="about-index-item" data-about="curatorial">
-            <span class="about-num">02</span>
-            <span class="about-name">Curatorial Projects<small>Three exhibitions · 2024 — 2026</small></span>
-          </button>
-        </div>
+        <div class="about-eyebrow">Portrait of a painter &middot; Dongguan</div>
+        <h2 class="about-line">Ordinary scenes, kept <em>slow and still</em>.</h2>
+        <p class="about-copy">Dai Menglan is a painter and poet based in Dongguan, China, who runs the IFree Art Gallery. Her work attends to ordinary scenes of daily life &mdash; harbours, tea tables, umbrellas, people at rest &mdash; turning fleeting moments into slow, still images, alongside poetry that keeps the same quiet intervals between things.</p>
+        <p class="about-cv">Artist and curator &middot; Director of IFree Art Gallery<br>Member, Dongguan Artists Association &middot; Member, Guangdong Women Painters Association<br>Working in art education, curating and painting since 2015.</p>
       </div>
+
       <div id="about-detail" style="display:none;">
-        <span class="about-back" id="about-back">← Back</span>
+        <span class="about-back" id="about-back">&larr; Back</span>
         <div id="about-detail-body"></div>
       </div>
+
+      <div class="about-foot">I &middot; About &middot; Painter &amp; poet</div>
     </div>
-    <figure class="about-photo">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I9zqb0QfboPGRgxfYOhc0bv2n3f" alt="Dai Menglan">
-    </figure>
+
+    <div class="about-visual">
+      <span class="about-chapter">Chapter 01 / About</span>
+      <figure class="about-photo">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I9zqb0QfboPGRgxfYOhc0bv2n3f" alt="Dai Menglan">
+      </figure>
+      <div class="about-index">
+        <button class="about-index-item" data-about="exhibitions">
+          <span class="about-num">01</span>
+          <span class="about-name">Selected Exhibitions</span>
+        </button>
+        <button class="about-index-item" data-about="curatorial">
+          <span class="about-num">02</span>
+          <span class="about-name">Curatorial Projects</span>
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1751,6 +1835,11 @@ leaving me only a faint, fading echo.</p>
     b.addEventListener('click',function(){ renderAbout(b.dataset.about); });
   });
   document.getElementById('about-back').addEventListener('click',showAboutMain);
+  var aboutReturn=document.getElementById('about-return');
+  if(aboutReturn) aboutReturn.addEventListener('click', function(){
+    showAboutMain();
+    document.getElementById('about-overlay').classList.remove('open');
+  });
   document.getElementById('about-link').addEventListener('click',showAboutMain);
   var contactOv=document.getElementById('contact-overlay');
   document.querySelectorAll('.contact-open').forEach(function(l){
@@ -1958,8 +2047,8 @@ leaving me only a faint, fading echo.</p>
   (function(){
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var STRONG='.eyebrow,.level-title,.poem-title,.exh-title,.about-text h2,.overlay h2';
-    var SOFT='.lede,.work-title,.work-meta,.exh-name,.exh-meta,.exh-cap,.poem-note,.poem-byline,.video-empty,.about-name,.about-num';
-    var BLOCK='.poem-stanza,.poem-translation,.exh-body,.about-text p,.cv-role';
+    var SOFT='.lede,.work-title,.work-meta,.exh-name,.exh-meta,.exh-cap,.poem-note,.poem-byline,.video-empty';
+    var BLOCK='.poem-stanza,.poem-translation,.exh-body,.about-copy,.about-cv';
 
     function split(el,cfg){
       if(!el||el.nodeType!==1||el.dataset.flDone) return;
