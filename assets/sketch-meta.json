@@ -1,0 +1,65 @@
+{
+ "art-sketch-01.jpg": {
+  "size": [
+   870,
+   1200
+  ],
+  "bytes": 201946
+ },
+ "art-sketch-02.jpg": {
+  "size": [
+   1200,
+   919
+  ],
+  "bytes": 196100
+ },
+ "art-sketch-03.jpg": {
+  "size": [
+   884,
+   1200
+  ],
+  "bytes": 155882
+ },
+ "art-sketch-04.jpg": {
+  "size": [
+   1200,
+   790
+  ],
+  "bytes": 230441
+ },
+ "art-sketch-05.jpg": {
+  "size": [
+   1200,
+   841
+  ],
+  "bytes": 209803
+ },
+ "art-sketch-06.jpg": {
+  "size": [
+   964,
+   1200
+  ],
+  "bytes": 224067
+ },
+ "art-sketch-07.jpg": {
+  "size": [
+   1200,
+   954
+  ],
+  "bytes": 269764
+ },
+ "art-sketch-08.jpg": {
+  "size": [
+   1200,
+   830
+  ],
+  "bytes": 266346
+ },
+ "art-sketch-09.jpg": {
+  "size": [
+   1200,
+   900
+  ],
+  "bytes": 156255
+ }
+}

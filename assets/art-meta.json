@@ -1,0 +1,72 @@
+{
+ "art-cotton.jpg": {
+  "size": [
+   1200,
+   869
+  ],
+  "bytes": 60389
+ },
+ "art-interior.jpg": {
+  "size": [
+   847,
+   1200
+  ],
+  "bytes": 91743
+ },
+ "art-sofa.jpg": {
+  "size": [
+   1171,
+   824
+  ],
+  "bytes": 110625
+ },
+ "art-dinner.jpg": {
+  "size": [
+   1200,
+   890
+  ],
+  "bytes": 121810
+ },
+ "art-cafe-oil.jpg": {
+  "size": [
+   1200,
+   858
+  ],
+  "bytes": 126110
+ },
+ "art-couple.jpg": {
+  "size": [
+   1200,
+   808
+  ],
+  "bytes": 104811
+ },
+ "art-diptych.jpg": {
+  "size": [
+   1200,
+   804
+  ],
+  "bytes": 127561
+ },
+ "art-gathering.jpg": {
+  "size": [
+   1178,
+   712
+  ],
+  "bytes": 83139
+ },
+ "art-lights.jpg": {
+  "size": [
+   764,
+   1200
+  ],
+  "bytes": 76978
+ },
+ "art-decks.jpg": {
+  "size": [
+   1200,
+   866
+  ],
+  "bytes": 54283
+ }
+}
