@@ -97,13 +97,13 @@ body.awakened-soul #hero-flower{opacity:1;transform:translate3d(0,0,0) scale(1);
 
 /* ---- rain over the whole opening page ---- */
 #rain-canvas{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
+  position:fixed;inset:0;z-index:35;pointer-events:none;
   width:100%;height:100%;
-  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 66%,rgba(0,0,0,.30) 84%,rgba(0,0,0,.12) 100%);
-  mask-image:linear-gradient(to right,#000 0%,#000 66%,rgba(0,0,0,.30) 84%,rgba(0,0,0,.12) 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%);
   opacity:0;transition:opacity 3.2s ease 1.2s;
 }
-body.awakened-soul #rain-canvas{opacity:1;}
+body.awakened-soul #rain-canvas{opacity:.78;}
 
 /* ---- petal cursor ---- */
 @media (hover:hover) and (pointer:fine){
@@ -651,7 +651,6 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
     </div>
   </div>
   <div id="hero-flower" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AHYCb1QpwoThOvx9a13cXQG6n3C" alt=""></div>
-  <canvas id="rain-canvas" aria-hidden="true"></canvas>
   <div id="ui-layer">
     <header class="topbar">
       <div class="brand">Dai · Mengla<span class="accent">n</span></div>
@@ -1347,6 +1346,7 @@ leaving me only a faint, fading echo.</p>
 </div>
 
 <div id="white-overlay"></div>
+<canvas id="rain-canvas" aria-hidden="true"></canvas>
 
 <script>
 (function(){
