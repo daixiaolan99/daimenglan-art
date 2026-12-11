@@ -235,18 +235,25 @@ body.awakened-soul .side-quote{opacity:.8;animation:quoteDrift 7s ease-in-out in
   50%{transform:rotate(180deg) translate3d(0,-6px,0);}
 }
 
-/* ---- scattered pinyin name letters ---- */
-#letter-field{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden;}
+/* ---- pinyin name letters falling through the blank paper ---- */
+#letter-field{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,#000 22%,#000 86%,rgba(0,0,0,.4) 100%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,#000 22%,#000 86%,rgba(0,0,0,.4) 100%);
+}
 .float-letter{
-  position:absolute;font-family:var(--serif);font-style:italic;font-weight:300;
-  color:var(--primary);opacity:.12;user-select:none;will-change:transform;
-  animation:letterDrift var(--ld,11s) ease-in-out infinite alternate;
+  position:absolute;top:0;font-family:var(--serif);font-style:italic;font-weight:300;
+  color:var(--primary);user-select:none;will-change:transform,opacity;
+  opacity:0;
+  animation:letterFall var(--ld,20s) linear infinite;
   animation-delay:var(--ldel,0s);
 }
-@keyframes letterDrift{
-  0%{transform:translate3d(0,0,0) rotate(var(--lrot,0deg));}
-  50%{transform:translate3d(calc(var(--lx,10px)*.5),calc(var(--ly,-18px)*.5 - 6px),0) rotate(calc(var(--lrot,0deg) - 5deg));}
-  100%{transform:translate3d(var(--lx,10px),var(--ly,-18px),0) rotate(calc(var(--lrot,0deg) + 11deg));}
+@keyframes letterFall{
+  0%{transform:translate3d(0,-16vh,0) rotate(var(--r0,0deg));opacity:0;}
+  9%{opacity:var(--op,.2);}
+  33%{transform:translate3d(calc(var(--sw,18px) * 1),36vh,0) rotate(calc(var(--r0,0deg) + var(--spin,6deg) * .4));}
+  66%{transform:translate3d(calc(var(--sw,18px) * -.7),78vh,0) rotate(calc(var(--r0,0deg) + var(--spin,6deg) * .8));}
+  91%{opacity:var(--op,.2);}
+  100%{transform:translate3d(calc(var(--sw,18px) * .4),118vh,0) rotate(calc(var(--r0,0deg) + var(--spin,6deg)));opacity:0;}
 }
 
 /* bottom-right links */
@@ -2216,29 +2223,45 @@ leaving me only a faint, fading echo.</p>
     });
   });
 
-  /* ---- scattered pinyin letters ---- */
+  /* ---- pinyin name letters falling through the blank paper ---- */
   (function(){
     var field=document.getElementById('letter-field');
     if(!field) return;
-    var name='DAIMENGLAN';
-    var count=window.innerWidth<768?7:14;
+    var name='daimenglan';
+    var vw=window.innerWidth;
+    var count = vw<768 ? 10 : (vw<1200 ? 18 : 26);
+    var frag=document.createDocumentFragment();
     for(var i=0;i<count;i++){
       var s=document.createElement('span');
       s.className='float-letter';
       var ch=name[Math.floor(Math.random()*name.length)];
-      if(Math.random()<.5) ch=ch.toLowerCase();
+      if(Math.random()<0.35) ch=ch.toUpperCase();
       s.textContent=ch;
-      s.style.left=(2+Math.random()*94)+'%';
-      s.style.top=(4+Math.random()*90)+'%';
-      s.style.fontSize=(9+Math.random()*11)+'px';
-      s.style.opacity=(0.10+Math.random()*0.08).toFixed(2);
-      s.style.setProperty('--lrot',(-14+Math.random()*28)+'deg');
-      s.style.setProperty('--lx',(-12+Math.random()*24)+'px');
-      s.style.setProperty('--ly',(-16+Math.random()*12)+'px');
-      s.style.setProperty('--ld',(9+Math.random()*6)+'s');
-      s.style.setProperty('--ldel',(-Math.random()*10)+'s');
-      field.appendChild(s);
+
+      var big = Math.random()<0.38;
+      var fs = big ? (34+Math.random()*26) : (16+Math.random()*16);
+      if(vw<768) fs *= 0.7;
+      /* x: keep big letters in the open paper, small ones can drift past the margins */
+      var x;
+      if(big){ x = 24 + Math.random()*38; }
+      else {
+        x = Math.random()*96 + 2;
+        if(x>26 && x<56 && Math.random()<0.5) x += 30;  /* thin out the name column */
+      }
+      var op = (0.13 + Math.random()*0.16).toFixed(2);
+      var dur = 15 + Math.random()*16;
+      s.style.left = x.toFixed(2)+'%';
+      s.style.fontSize = fs.toFixed(1)+'px';
+      s.style.letterSpacing = '0';
+      s.style.setProperty('--op', op);
+      s.style.setProperty('--ld', dur.toFixed(1)+'s');
+      s.style.setProperty('--ldel', (-Math.random()*dur).toFixed(1)+'s');
+      s.style.setProperty('--r0', (-16+Math.random()*20).toFixed(1)+'deg');
+      s.style.setProperty('--spin', (-26+Math.random()*52).toFixed(1)+'deg');
+      s.style.setProperty('--sw', (-26+Math.random()*52).toFixed(1)+'px');
+      frag.appendChild(s);
     }
+    field.appendChild(frag);
   })();
 
   /* ---- rain falling down the opening page ---- */
