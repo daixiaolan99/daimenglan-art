@@ -287,11 +287,20 @@ body.awakened-soul .sound-btn{opacity:.75;}
 .sound-track{position:absolute;left:0;bottom:0;width:100%;height:1px;background:rgba(43,41,38,.16);overflow:hidden;}
 .sound-track i{display:block;height:100%;width:0;background:var(--highlight);opacity:.5;transition:width .4s linear;}
 
+/* ============ 开场之前：只留一张纸 ============ */
+#scene-container,#ui-layer,#letter-field,#rain-canvas,#hero-flower{transition:opacity 1.1s ease;}
+body.pre-gate #scene-container,
+body.pre-gate #ui-layer,
+body.pre-gate #letter-field,
+body.pre-gate #rain-canvas,
+body.pre-gate #hero-flower{opacity:0 !important;}
+body.pre-gate #petal-cursor{opacity:0 !important;}
+
 /* ============ AWAKEN GATE ============ */
 #awaken-gate{
   position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
   background:transparent;cursor:pointer;
-  opacity:0;transition:opacity .6s ease;pointer-events:none;
+  opacity:0;transition:opacity .9s ease;pointer-events:none;
 }
 #awaken-gate.visible{opacity:1;pointer-events:auto;}
 #awaken-gate.dismissed{pointer-events:none;}
@@ -628,7 +637,7 @@ body.awakened-soul .sound-btn{opacity:.75;}
 }
 </style>
 </head>
-<body>
+<body class="pre-gate">
 
 <div id="letter-field" aria-hidden="true"></div>
 
@@ -1376,7 +1385,10 @@ leaving me only a faint, fading echo.</p>
     gateText.appendChild(sp);
     letters.push(sp);
   });
-  setTimeout(function(){ gate.classList.add('visible'); }, 400);
+  setTimeout(function(){
+    gate.classList.add('visible');
+    document.body.classList.remove('pre-gate');
+  }, 160);
 
   /* ---- entrance: letters drift in and settle, staggered ---- */
   setTimeout(function(){
