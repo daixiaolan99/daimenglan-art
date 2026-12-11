@@ -616,12 +616,12 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .exh-meta{font-family:var(--serif);font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;}
 .exh-body{font-family:var(--serif-zh);font-weight:300;font-size:15px;line-height:2.1;letter-spacing:.04em;max-width:680px;margin-bottom:36px;}
 
-/* poem index — left list, right "now showing" art screen */
+/* poem index — left list, right "audio chapter" panel (cover + vinyl + rain) */
 #poem-index{
   position:relative;display:grid;
-  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   grid-template-rows:auto auto;
-  gap:14px clamp(24px,4vw,60px);align-items:center;
+  gap:14px clamp(24px,4vw,56px);align-items:center;
 }
 .poem-index-list{display:flex;flex-direction:column;gap:clamp(14px,2.1vh,26px);max-width:none;grid-column:1;grid-row:1;}
 #poem-index .poem-row:nth-child(2){margin-left:3vw;}
@@ -631,61 +631,54 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 #poem-index .poem-row:nth-child(6){margin-left:3vw;}
 #poem-index .poem-note{grid-column:1;grid-row:2;align-self:start;margin-top:2px;}
 
-.poem-illus{position:relative;grid-column:2;grid-row:1/3;display:flex;align-items:center;justify-content:center;min-width:0;pointer-events:none;}
-.poem-illus .poem-disc{
-  position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;border-radius:50%;
-  transform:translate(-26%,-50%);
+.poem-illus{position:relative;grid-column:2;grid-row:1/3;min-width:0;}
+.audio-panel{
+  position:relative;height:min(62vh,560px);width:100%;overflow:hidden;border-radius:3px;
   background:
-    repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.09) 1px 4px),
-    radial-gradient(circle at 50% 50%,#41424a 0 14%,#23242a 15% 60%,#15161a 100%);
-  box-shadow:0 24px 58px rgba(20,19,16,.26);
-  animation:discSpin 30s linear infinite;
+    radial-gradient(96% 78% at 16% 6%,rgba(255,255,255,.55),rgba(255,255,255,0) 68%),
+    linear-gradient(158deg,#f8f5ec 0%,#ece6d6 22%,#d5ceb9 52%,#a29b88 100%);
+  box-shadow:0 26px 60px rgba(20,19,16,.16),0 1px 0 rgba(255,255,255,.7) inset;
 }
-.poem-illus .poem-disc::before{
+.audio-panel .panel-chapter{
+  position:absolute;top:17px;right:20px;z-index:4;
+  font-family:var(--serif);font-weight:300;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(38,35,29,.52);white-space:nowrap;
+}
+.cover-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateX(-9%);}
+.cover-stack{position:relative;height:76%;aspect-ratio:1100/1559;}
+.audio-cover{
+  position:absolute;inset:0;z-index:3;padding:7px;cursor:pointer;overflow:hidden;
+  background:#f7f4ec;border-radius:1px;
+  box-shadow:0 20px 44px rgba(20,19,16,.30),0 0 0 1px rgba(255,255,255,.45) inset;
+}
+.audio-cover img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.97) contrast(1.01);animation:coverDrift 24s ease-in-out infinite alternate;}
+.audio-cover:hover{box-shadow:0 24px 52px rgba(20,19,16,.36),0 0 0 1px rgba(255,255,255,.6) inset;}
+.audio-disc{
+  position:absolute;top:50%;left:10%;z-index:2;height:80%;aspect-ratio:1;border-radius:50%;
+  transform:translateY(-50%);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.030) 0 1px,rgba(0,0,0,.10) 1px 4px),
+    radial-gradient(circle at 50% 50%,#3c3d44 0 13%,#212228 14% 58%,#131418 100%);
+  box-shadow:0 18px 46px rgba(20,19,16,.28);
+  animation:discSpin 24s linear infinite;
+}
+.audio-disc::before{
   content:'';position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.085) 26deg,rgba(255,255,255,0) 68deg,rgba(255,255,255,0) 190deg,rgba(255,255,255,.05) 220deg,rgba(255,255,255,0) 262deg);
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.10) 22deg,rgba(255,255,255,0) 64deg,rgba(255,255,255,0) 196deg,rgba(255,255,255,.05) 226deg,rgba(255,255,255,0) 268deg);
 }
-.poem-illus .poem-disc::after{
-  content:'';position:absolute;inset:37%;border-radius:50%;
-  background:radial-gradient(circle at 50% 44%,#eee7d6 0 40%,#d2c9b4 100%);opacity:.9;
+.audio-hint{
+  position:absolute;left:0;right:0;bottom:20px;z-index:4;text-align:center;
+  font-family:var(--serif);font-weight:300;font-size:9px;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(38,35,29,.50);white-space:nowrap;
 }
-.screen{
-  position:relative;z-index:2;height:min(54vh,512px);width:auto;max-width:100%;aspect-ratio:947/849;
-  padding:9px;border-radius:3px;background:#f7f4ec;
-  box-shadow:0 26px 60px rgba(20,19,16,.26);
-  animation:kenDrift 40s ease-in-out infinite alternate;
+.audio-panel .art-rain{position:absolute;inset:0;z-index:5;display:block;width:100%;height:100%;pointer-events:none;}
+@keyframes coverDrift{
+  from{transform:scale(1);}
+  to{transform:scale(1.035);}
 }
-.screen-stage{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#b6b1a0;}
-.screen-stage .art-base{display:block;width:100%;height:100%;object-fit:cover;}
-.screen-stage .art-part{position:absolute;display:block;object-fit:fill;will-change:transform;}
-.art-leaves{left:0;top:0;width:89.23%;height:41.46%;transform-origin:27% 104%;animation:artLeaves 13s ease-in-out infinite alternate;}
-.art-boat{left:10.03%;top:57.95%;width:73.39%;height:22.85%;transform-origin:50% 92%;animation:artBoat 7.6s ease-in-out infinite alternate;}
-.screen-stage .art-rain{position:absolute;inset:0;display:block;width:100%;height:100%;}
-.screen-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(122% 104% at 50% 44%,rgba(20,19,16,0) 50%,rgba(20,19,16,.20) 100%);}
-.screen-sheen{
-  position:absolute;left:-40%;top:-40%;width:180%;height:180%;pointer-events:none;opacity:.55;
-  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.15) 24deg,rgba(255,255,255,0) 66deg);
-  mix-blend-mode:screen;animation:sheenSpin 34s linear infinite;
-}
-.screen-line{position:absolute;left:0;right:0;bottom:-17px;height:1px;background:rgba(20,19,16,.10);overflow:hidden;}
-.screen-line i{display:block;height:100%;background:var(--highlight);transform-origin:0 50%;animation:playLine 40s linear infinite;}
-.screen-cap{
-  position:absolute;left:0;right:0;bottom:-37px;display:flex;justify-content:space-between;
-  font-family:var(--serif);font-weight:300;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--muted);white-space:nowrap;
-}
-.screen-cap .on{color:var(--highlight);}
-@keyframes discSpin{from{transform:translate(-26%,-50%) rotate(0deg);}to{transform:translate(-26%,-50%) rotate(360deg);}}
-@keyframes kenDrift{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(-7px,-9px,0) scale(1.035);}}
-@keyframes sheenSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-@keyframes playLine{from{transform:scaleX(0);}to{transform:scaleX(1);}}
-@keyframes artLeaves{
-  0%{transform:translate3d(-1px,0,0) rotate(-.7deg);}
-  100%{transform:translate3d(2px,1px,0) rotate(.9deg);}
-}
-@keyframes artBoat{
-  0%{transform:translate3d(0,0,0) rotate(-.42deg);}
-  100%{transform:translate3d(0,-3px,0) rotate(.42deg);}
+@keyframes discSpin{
+  from{transform:translateY(-50%) rotate(0deg);}
+  to{transform:translateY(-50%) rotate(360deg);}
 }
 .poem-row{cursor:pointer;opacity:0;will-change:transform,opacity,filter;}
 .poem-row.in-view{animation:windIn 1s cubic-bezier(.22,.61,.36,1) both;}
@@ -889,8 +882,8 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 }
 
 @media (max-width:1180px) and (min-width:769px){
-  #poem-index{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
-  .screen{height:min(46vh,430px);}
+  #poem-index{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);}
+  .audio-panel{height:min(52vh,470px);}
   .screen-cap{font-size:8.5px;letter-spacing:.2em;}
 }
 </style>
@@ -1381,19 +1374,19 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
     </header>
     <div id="poem-index">
       <div class="poem-index-list" id="poem-index-list"></div>
-      <aside class="poem-illus" aria-hidden="true">
-        <div class="poem-disc"></div>
-        <div class="screen">
-          <div class="screen-stage">
-            <img class="art-base" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VfD4b08OeoeVeAxWDqPckxYanhc" alt="">
-            <img class="art-part art-leaves" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WC6zbRh30odEhkxjJszcP3Qln5d" alt="">
-            <img class="art-part art-boat" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G8vlbXvQpopc5ExWUvac6bSCnof" alt="">
-            <canvas class="art-rain"></canvas>
-            <div class="screen-veil"></div>
-            <div class="screen-sheen"></div>
+      <aside class="poem-illus">
+        <div class="audio-panel">
+          <span class="panel-chapter">Chapter 03 / Poems</span>
+          <div class="cover-wrap">
+            <div class="cover-stack">
+              <div class="audio-disc" aria-hidden="true"></div>
+              <div class="audio-cover" id="poem-cover" role="button" tabindex="0" aria-label="播放背景音乐">
+                <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Npn4bZxQDomwZFxly22ctjlZnTK" alt="窗边的犀牛与吊灯">
+              </div>
+            </div>
           </div>
-          <div class="screen-line"><i></i></div>
-          <div class="screen-cap"><span>Now showing</span><span class="on">III · 诗歌</span></div>
+          <span class="audio-hint">— click to play —</span>
+          <canvas class="art-rain" aria-hidden="true"></canvas>
         </div>
       </aside>
       <div class="poem-note" id="poem-index-note">More poems to follow.</div>
@@ -2290,19 +2283,19 @@ leaving me only a faint, fading echo.</p>
     var ctx=cv.getContext('2d');
     var W=0,H=0,drops=[],dpr=Math.min(window.devicePixelRatio||1,2);
     function loose(){
-      var len=13+Math.random()*27;
+      var len=8+Math.random()*16;
       return {
         x:Math.random()*W,
         y:Math.random()*H,
         len:len,
         sp:1.05+Math.random()*2.2,
         w:Math.random()<0.28?1.5:0.95,
-        a:0.22+Math.random()*0.34,
+        a:0.11+Math.random()*0.20,
         sl:0.04+Math.random()*0.07
       };
     }
     function build(){
-      var n=Math.max(16,Math.round(W/12));
+      var n=Math.max(26,Math.round(W/7));
       drops=[];
       for(var i=0;i<n;i++) drops.push(loose());
     }
@@ -2321,14 +2314,14 @@ leaving me only a faint, fading echo.</p>
       for(var i=0;i<drops.length;i++){
         var d=drops[i];
         ctx.beginPath();
-        ctx.strokeStyle='rgba(250,248,240,'+d.a+')';
+        ctx.strokeStyle='rgba(58,62,66,'+d.a+')';
         ctx.lineWidth=d.w;
         ctx.moveTo(d.x,d.y);
         ctx.lineTo(d.x-d.len*d.sl,d.y+d.len);
         ctx.stroke();
         if(d.y+d.len>H*0.76 && d.y+d.len<H*0.95 && Math.random()<0.04){
           ctx.beginPath();
-          ctx.strokeStyle='rgba(250,248,240,'+(d.a*0.45)+')';
+          ctx.strokeStyle='rgba(58,62,66,'+(d.a*0.45)+')';
           ctx.lineWidth=0.7;
           ctx.ellipse(d.x-d.len*d.sl,d.y+d.len+3,3.5,1.4,0,0,Math.PI*2);
           ctx.stroke();
@@ -2342,6 +2335,16 @@ leaving me only a faint, fading echo.</p>
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
+  })();
+
+  /* ---- poetry cover: click to play ---- */
+  (function(){
+    var c=document.getElementById('poem-cover');
+    var b=document.getElementById('sound-btn');
+    if(!c||!b) return;
+    function go(){ b.click(); }
+    c.addEventListener('click',go);
+    c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
   })();
 
   /* ---- petal cursor ---- */
