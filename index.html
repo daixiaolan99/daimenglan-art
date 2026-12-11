@@ -617,35 +617,31 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .exh-body{font-family:var(--serif-zh);font-weight:300;font-size:15px;line-height:2.1;letter-spacing:.04em;max-width:680px;margin-bottom:36px;}
 
 /* poem index — left list, right "audio chapter" panel (cover + vinyl + rain) */
-#poem-index{
-  position:relative;display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  grid-template-rows:auto auto;
-  gap:14px clamp(24px,4vw,56px);align-items:center;
-}
-.poem-index-list{display:flex;flex-direction:column;gap:clamp(14px,2.1vh,26px);max-width:none;grid-column:1;grid-row:1;}
+#poem-index{position:relative;display:block;}
+#level-poetry .level-head{max-width:calc(56vw - 40px);}
+.poem-index-list{display:flex;flex-direction:column;gap:clamp(14px,2.1vh,26px);max-width:min(620px,calc(56vw - 100px));}
 #poem-index .poem-row:nth-child(2){margin-left:3vw;}
 #poem-index .poem-row:nth-child(3){margin-left:1.3vw;}
 #poem-index .poem-row:nth-child(4){margin-left:3vw;}
 #poem-index .poem-row:nth-child(5){margin-left:1.3vw;}
 #poem-index .poem-row:nth-child(6){margin-left:3vw;}
-#poem-index .poem-note{grid-column:1;grid-row:2;align-self:start;margin-top:2px;}
+#poem-index .poem-note{margin-top:26px;}
 
-.poem-illus{position:relative;grid-column:2;grid-row:1/3;min-width:0;}
+.poem-illus{position:fixed;top:0;right:0;bottom:0;width:clamp(300px,44vw,660px);z-index:1;}
 .audio-panel{
-  position:relative;height:min(62vh,560px);width:100%;overflow:hidden;border-radius:3px;
+  position:absolute;inset:0;overflow:hidden;
   background:
     radial-gradient(96% 78% at 16% 6%,rgba(255,255,255,.55),rgba(255,255,255,0) 68%),
     linear-gradient(158deg,#f8f5ec 0%,#ece6d6 22%,#d5ceb9 52%,#a29b88 100%);
-  box-shadow:0 26px 60px rgba(20,19,16,.16),0 1px 0 rgba(255,255,255,.7) inset;
+  box-shadow:-1px 0 0 rgba(20,19,16,.10);
 }
 .audio-panel .panel-chapter{
-  position:absolute;top:17px;right:20px;z-index:4;
+  position:absolute;top:26px;right:32px;z-index:4;
   font-family:var(--serif);font-weight:300;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;
   color:rgba(38,35,29,.52);white-space:nowrap;
 }
-.cover-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateX(-9%);}
-.cover-stack{position:relative;height:76%;aspect-ratio:1100/1559;}
+.cover-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateX(-4%);}
+.cover-stack{position:relative;height:min(76vh,660px);aspect-ratio:1100/1559;}
 .audio-cover{
   position:absolute;inset:0;z-index:3;padding:7px;cursor:pointer;overflow:hidden;
   background:#f7f4ec;border-radius:1px;
@@ -654,7 +650,7 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .audio-cover img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.97) contrast(1.01);animation:coverDrift 24s ease-in-out infinite alternate;}
 .audio-cover:hover{box-shadow:0 24px 52px rgba(20,19,16,.36),0 0 0 1px rgba(255,255,255,.6) inset;}
 .audio-disc{
-  position:absolute;top:50%;left:10%;z-index:2;height:80%;aspect-ratio:1;border-radius:50%;
+  position:absolute;top:50%;left:0;z-index:2;height:80%;aspect-ratio:1;border-radius:50%;
   transform:translateY(-50%);
   background:
     repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.030) 0 1px,rgba(0,0,0,.10) 1px 4px),
@@ -667,7 +663,7 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
   background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.10) 22deg,rgba(255,255,255,0) 64deg,rgba(255,255,255,0) 196deg,rgba(255,255,255,.05) 226deg,rgba(255,255,255,0) 268deg);
 }
 .audio-hint{
-  position:absolute;left:0;right:0;bottom:20px;z-index:4;text-align:center;
+  position:absolute;left:0;right:0;bottom:30px;z-index:4;text-align:center;
   font-family:var(--serif);font-weight:300;font-size:9px;letter-spacing:.34em;text-transform:uppercase;
   color:rgba(38,35,29,.50);white-space:nowrap;
 }
@@ -882,9 +878,9 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 }
 
 @media (max-width:1180px) and (min-width:769px){
-  #poem-index{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);}
-  .audio-panel{height:min(52vh,470px);}
-  .screen-cap{font-size:8.5px;letter-spacing:.2em;}
+  .cover-stack{height:min(58vh,470px);}
+  .audio-panel .panel-chapter{top:20px;right:22px;font-size:8px;letter-spacing:.22em;}
+  .audio-hint{font-size:8px;letter-spacing:.26em;bottom:22px;}
 }
 </style>
 </head>
@@ -1863,7 +1859,7 @@ leaving me only a faint, fading echo.</p>
   }
   function showPoemIndex(){
     poemDetail.style.display='none';
-    poemIndex.style.display='grid';
+    poemIndex.style.display='block';
     requestAnimationFrame(function(){
       poemIndexList.querySelectorAll('.poem-row').forEach(function(r,i){
         r.classList.remove('leaving','in-view');
