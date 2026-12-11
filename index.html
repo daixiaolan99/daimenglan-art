@@ -53,7 +53,7 @@ img{display:block;max-width:100%;}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
   mask-composite:intersect;
-  opacity:.0;transition:opacity 1.6s ease;
+  opacity:.0;transition:opacity 1.9s ease 2.2s;
   animation:heroBreathe 5s ease-in-out infinite alternate;
 }
 @keyframes heroFloat{
@@ -72,6 +72,24 @@ body.awakened-soul #bg-image{opacity:.75;}
 
 
 #ui-layer{position:absolute;inset:0;z-index:2;}
+
+/* ---- watercolour flowers beside the figure (appears first) ---- */
+#hero-flower{
+  position:absolute;left:41%;bottom:1%;height:50%;z-index:1;pointer-events:none;
+  opacity:0;transform:translate3d(0,22px,0) scale(.97);
+  transition:opacity 2.2s ease .3s, transform 2.6s cubic-bezier(.22,.61,.36,1) .3s;
+}
+body.awakened-soul #hero-flower{opacity:1;transform:translate3d(0,0,0) scale(1);}
+#hero-flower img{
+  display:block;height:100%;width:auto;
+  transform-origin:50% 94%;
+  transform:scaleX(-1);
+  animation:heroFlowerSway 6.4s ease-in-out infinite alternate;
+}
+@keyframes heroFlowerSway{
+  from{transform:scaleX(-1) rotate(-1.9deg) translate3d(-4px,0,0);}
+  to{transform:scaleX(-1) rotate(1.9deg) translate3d(4px,-3px,0);}
+}
 
 /* ---- rain over the whole opening page ---- */
 #rain-canvas{
@@ -511,6 +529,7 @@ body.awakened-soul .bottom-links{opacity:.8;}
   .side-quote{display:none;}
   .bottom-links{right:24px;bottom:26px;gap:18px;font-size:11px;}
   #bg-wrap{height:52%;right:2%;bottom:4%;}
+  #hero-flower{display:none;}
   .level-inner{padding:50px 24px 90px;}
   .about-layout{grid-template-columns:1fr;gap:34px;}
   .about-photo{position:static;max-width:320px;margin:0 auto;}
@@ -539,6 +558,7 @@ body.awakened-soul .bottom-links{opacity:.8;}
       </div>
     </div>
   </div>
+  <div id="hero-flower" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AHYCb1QpwoThOvx9a13cXQG6n3C" alt=""></div>
   <canvas id="rain-canvas" aria-hidden="true"></canvas>
   <div id="ui-layer">
     <header class="topbar">
