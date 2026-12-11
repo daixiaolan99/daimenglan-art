@@ -496,6 +496,9 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
   to{transform:rotate(1.1deg) translate3d(3px,-5px,0);}
 }
 .journal-note{max-width:680px;margin:0 0 48px;}
+.note-compact{max-width:1180px;margin:0 0 14px;column-count:2;column-gap:52px;}
+.note-compact .journal-note-title{font-size:clamp(15px,1.5vw,17px);margin-bottom:10px;column-span:all;}
+.note-compact .journal-note-body{font-size:12.5px;line-height:1.82;margin-bottom:10px;}
 .journal-note-title,
 .journal-note-body{opacity:0;transform:translate3d(-1.1em,8px,0);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,.61,.36,1);}
 .journal-note.in-view .journal-note-title{opacity:1;transform:translate3d(0,0,0);transition-delay:.05s;}
@@ -827,6 +830,7 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
   #hero-flower{display:none;}
   .level-inner{padding:50px 24px 90px;}
   .level-wander .level-inner{display:flex;flex-direction:column;min-height:100vh;padding-bottom:24px;}
+.note-compact{column-count:1;}
   .level-wander .wall-strip{margin-top:auto;}
   .level-wander .strip-foot{margin-bottom:auto;}
   .about-layout{grid-template-columns:1fr;gap:34px;}
@@ -953,12 +957,7 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
     </header>
     <div class="wall-strip">
     <div class="wall-grid" id="oil-grid">
-      <article class="work-card">
-        <figure data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BegybuOAfoKOpox8lficWMIjnlb" data-cap="Harbour in Violet Light">
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BegybuOAfoKOpox8lficWMIjnlb" alt="Harbour in Violet Light">
-        </figure>
-        <div class="work-cap"><span class="work-title">Harbour in Violet Light</span><span class="work-meta">Oil on canvas · 2025</span></div>
-      </article>
+
       <article class="work-card">
         <figure data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OAF9bSCg2oDsimxKomgcr8nunid" data-cap="Fleet on Green Water">
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OAF9bSCg2oDsimxKomgcr8nunid" alt="Fleet on Green Water">
@@ -1060,6 +1059,12 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PEOub2aWDoEUq4xmYohcsXFXn0g" alt="山居 Mountain Dwelling">
         </figure>
         <div class="work-cap"><span class="work-title">山居 · Mountain Dwelling</span><span class="work-meta">Oil on canvas · 60 × 80 cm</span></div>
+      </article>
+      <article class="work-card">
+        <figure data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BegybuOAfoKOpox8lficWMIjnlb" data-cap="Harbour in Violet Light">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BegybuOAfoKOpox8lficWMIjnlb" alt="Harbour in Violet Light">
+        </figure>
+        <div class="work-cap"><span class="work-title">Harbour in Violet Light</span><span class="work-meta">Oil on canvas · 2025</span></div>
       </article>
     </div>
     </div>
@@ -1177,21 +1182,23 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 </section>
 
 <!-- ===== LEVEL: TRAVEL JOURNAL ===== -->
-<section class="level" id="level-journal">
+<section class="level level-wander" id="level-journal">
   <div class="level-inner">
     <span class="level-back" data-back>← Return</span>
     <header class="level-head">
       <div class="eyebrow">旅行手帐</div>
       <h2 class="level-title">Travel Journal</h2>
       <p class="lede">Sketches, tickets and small notes gathered along the way.</p>
+      <p class="strip-hint"><span class="arw">&rarr;</span>drag, scroll, or wander &mdash; the notebook continues</p>
     </header>
-    <div class="journal-note">
+    <div class="journal-note note-compact">
       <div class="journal-note-title">发黄的记忆 · Faded Memories</div>
       <p class="journal-note-body">24岁生日，朋友们送我Traveler’s Note，和派克钢笔。他们太了解我想去流浪的理想。希望我能写满一本又一本的旅行日志，在年老的某一个黄昏，在被厚厚的灰尘覆盖的大木箱子里，翻出一本磨出包浆的牛皮笔记本——他们几个穷青年集资送的大名鼎鼎，且装逼十足的Traveler’s Note，翻看着犹如大航海时期，哥伦布那样记录着世界各地的异国风情，奇闻逸事。</p>
       <p class="journal-note-body">一开始，应该是没有让他们失望的，我随即去了斯里兰卡，印度尼西亚，越南，马来西亚，柬埔寨，孟加拉，日本。我也断断续续在记录，后面开始画油画创作后，我似乎就把这件事情给忘了。</p>
       <p class="journal-note-body">我画油画创作的时候，更多的是功利之心，想让它们能成为一幅我力所能及的，所谓的“好画”。反而失去了一些不讲技巧的，轻松的，喜悦······</p>
     </div>
-    <div class="work-grid">
+    <div class="wall-strip">
+    <div class="wall-grid">
       <article class="work-card">
         <figure data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CnTnbDkzIotT86xiJxWc7xA1nxc" data-cap="Sketchbook on the Table">
           <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CnTnbDkzIotT86xiJxWc7xA1nxc" alt="Sketchbook on the Table">
@@ -1240,6 +1247,11 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
         </figure>
         <div class="work-cap"><span class="work-title">Nanshe Ancient Village</span><span class="work-meta">Ink &amp; wash journal</span></div>
       </article>
+    </div>
+    </div>
+    <div class="strip-foot">
+      <span class="strip-count">01 / 07</span>
+      <span class="strip-line"><i class="strip-bar"></i></span>
     </div>
   </div>
 </section>
@@ -1992,16 +2004,21 @@ leaving me only a faint, fading echo.</p>
       var max=grid.scrollWidth-grid.clientWidth;
       var p=max>0?Math.min(1,Math.max(0,grid.scrollLeft/max)):0;
       if(barEl) barEl.style.setProperty('--p',(0.08+p*0.92).toFixed(3));
-      var g=grid.getBoundingClientRect(), mid=g.left+g.width*0.5, idx=0;
-      cards.forEach(function(c,i){ var r=c.getBoundingClientRect(); if(r.left+r.width*0.5<mid) idx=i; });
+      var g=grid.getBoundingClientRect();
+      var edge=g.left+(parseFloat(getComputedStyle(grid).paddingLeft)||0)+20;
+      var idx=0, best=1e9;
+      cards.forEach(function(c,i){
+        var r=c.getBoundingClientRect(), d=Math.abs(r.left-edge);
+        if(d<best){ best=d; idx=i; }
+      });
       if(countEl) countEl.textContent=pad2(idx+1)+' / '+pad2(cards.length);
     }
     function layout(){
       if(!levelEl.classList.contains('active')) return;
       var lvTop=levelEl.getBoundingClientRect().top;
-      var headBottom=headEl?Math.max(0,headEl.getBoundingClientRect().bottom-lvTop):0;
+      var top=Math.max(0,grid.getBoundingClientRect().top-lvTop);
       var footH=footEl?footEl.offsetHeight:0;
-      var avail=levelEl.clientHeight-headBottom-footH-58;
+      var avail=levelEl.clientHeight-top-footH-46;
       var gh=Math.max(230,Math.round(avail));
       var ih=Math.max(150,gh-104);
       if(window.innerWidth<640){ ih=Math.min(ih,Math.round(window.innerWidth*0.62)); gh=ih+104; }
@@ -2067,7 +2084,7 @@ leaving me only a faint, fading echo.</p>
     return layout;
   }
   var wanderLayouts={};
-  ['level-watercolor','level-oil'].forEach(function(id){
+  ['level-watercolor','level-oil','level-journal'].forEach(function(id){
     var lv=document.getElementById(id);
     var fn=initWander(lv);
     if(fn) wanderLayouts[id.replace('level-','')]=fn;
