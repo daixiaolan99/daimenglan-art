@@ -469,8 +469,20 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
 .video-card{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
 .video-card.in-view{opacity:1;transform:translateY(0);}
 .video-card .video-frame{overflow:hidden;background:var(--paper);}
-.video-card video{width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:var(--paper);max-height:540px;margin:0 auto;}
+.video-card video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--paper);margin:0 auto;}
+.video-card.wide{grid-column:1/-1;}
+.video-card .video-frame{aspect-ratio:16/9;}
 .video-empty{margin-top:24px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:15px;color:var(--muted);}
+.video-card .video-frame{position:relative;cursor:pointer;}
+.video-card .video-frame video{pointer-events:none;}
+.vp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .5s ease;}
+.vp i{display:block;width:62px;height:62px;border-radius:50%;border:1px solid rgba(246,243,235,.88);background:rgba(18,17,15,.24);position:relative;transform:scale(1);transition:transform .5s ease;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.vp i::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-36%,-50%);border-left:12px solid rgba(246,243,235,.94);border-top:7px solid transparent;border-bottom:7px solid transparent;}
+.video-frame:hover .vp i{transform:scale(1.07);}
+.video-frame.playing .vp{opacity:0;}
+.vsnd{position:absolute;right:14px;bottom:14px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(246,243,235,.42);background:rgba(18,17,15,.26);color:rgba(246,243,235,.82);font-family:var(--serif);font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s ease,border-color .4s ease;cursor:pointer;padding:0;}
+.video-frame:hover .vsnd,.vsnd.on{opacity:1;}
+.vsnd.on{border-color:rgba(246,243,235,.9);}
 
 /* poetry */
 .poem-list{display:flex;flex-direction:column;gap:70px;max-width:1180px;}
@@ -1438,7 +1450,30 @@ body.pre-gate #petal-cursor{opacity:0 !important;}
       <p class="lede">Short films and moving studies kept beside the paintings.</p>
     </header>
     <div class="work-grid" id="video-grid">
-      <p class="video-empty">New moving studies are being edited — they will appear here soon.</p>
+      <article class="video-card wide">
+        <div class="video-frame">
+          <video src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mve0b5AwgoIkxexSHVvcQTlTnEe" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BiS2bUXLsoJlMQxuqdbchOYjncd" muted loop playsinline preload="metadata"></video>
+          <span class="vp" aria-hidden="true"><i></i></span>
+          <button class="vsnd" type="button" aria-label="Sound">♪</button>
+        </div>
+        <div class="work-cap"><span class="work-title">The White Room</span><span class="work-meta">Video · 2026</span></div>
+      </article>
+      <article class="video-card">
+        <div class="video-frame">
+          <video src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZYGdbxLHUopUf1xVyLicXUGqn8c" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ScSZbPPb4o8NiIxY69OcfIc6nQf" muted loop playsinline preload="metadata"></video>
+          <span class="vp" aria-hidden="true"><i></i></span>
+          <button class="vsnd" type="button" aria-label="Sound">♪</button>
+        </div>
+        <div class="work-cap"><span class="work-title">Snowfield, Soft Light</span><span class="work-meta">Video · 2026</span></div>
+      </article>
+      <article class="video-card">
+        <div class="video-frame">
+          <video src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DeNibNLTGox4MuxOnTIcG3PknMb" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A19eby0cLoFniOxbjVlcPt9FnEe" muted loop playsinline preload="metadata"></video>
+          <span class="vp" aria-hidden="true"><i></i></span>
+          <button class="vsnd" type="button" aria-label="Sound">♪</button>
+        </div>
+        <div class="work-cap"><span class="work-title">Tracks at Night, Snow</span><span class="work-meta">Video · 2026</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -2172,6 +2207,38 @@ leaving me only a faint, fading echo.</p>
   });
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function(e){ if(e.target===lightbox) closeLightbox(); });
+
+  /* ---- video cards: one plays at a time, custom play / sound ---- */
+  var vFrames = Array.prototype.slice.call(document.querySelectorAll('.video-frame'));
+  vFrames.forEach(function(fr){
+    var v = fr.querySelector('video');
+    if(!v) return;
+    var snd = fr.querySelector('.vsnd');
+    v.muted = true;
+    fr.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('.vsnd')) return;
+      if(v.paused){
+        vFrames.forEach(function(o){
+          var ov = o.querySelector('video');
+          if(ov && ov !== v && !ov.paused) ov.pause();
+        });
+        v.play();
+      } else {
+        v.pause();
+      }
+    });
+    v.addEventListener('play', function(){ fr.classList.add('playing'); });
+    v.addEventListener('pause', function(){ fr.classList.remove('playing'); });
+    v.addEventListener('ended', function(){ fr.classList.remove('playing'); });
+    if(snd){
+      snd.addEventListener('click', function(e){
+        e.stopPropagation();
+        v.muted = !v.muted;
+        snd.classList.toggle('on', !v.muted);
+        snd.setAttribute('aria-label', v.muted ? 'Sound off' : 'Sound on');
+      });
+    }
+  });
 
   /* ---- wandering walls: drag / scroll / wander ---- */
   function initWander(levelEl){
